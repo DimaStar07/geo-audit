@@ -8,7 +8,7 @@
 
   var ENDPOINT = "https://text.pollinations.ai/openai";
   var MODEL_LABEL = "GPT-6 Luna";
-  var REFERRER = "geo-audit.surge.sh";
+  var REFERRER = (location.hostname || "geo-audit.local").replace(/[^a-z0-9.-]/gi, "");
   var CACHE_PREFIX = "geo-audit:live:v1:";
 
   var MODES = [
