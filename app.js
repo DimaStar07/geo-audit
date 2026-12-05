@@ -155,6 +155,22 @@
     });
     $("#mcards").innerHTML = mc;
 
+    /* живой график по режимам: доля ответов, где назвали вас */
+    var cw = $("#liveChart");
+    if (cw) {
+      var bars = "";
+      modes.forEach(function (m) {
+        var pm = st.perMode[m.id] || { brand: 0, total: 0 };
+        var p = pm.total ? Math.round(pm.brand / pm.total * 100) : 0;
+        bars += '<div class="lc-row"><span class="lc-name">' + esc(m.label) + '</span>' +
+          '<span class="lc-track"><i style="width:' + p + '%"></i></span>' +
+          '<span class="lc-val">' + p + '%<em>' + pm.brand + "/" + pm.total + '</em></span></div>';
+      });
+      $("#lcBars").innerHTML = bars;
+      $("#lcTotal").textContent = "всего ответов: " + st.total + " · вас назвали в " + st.brand;
+      cw.hidden = false;
+    }
+
     var answers = "";
     data.queries.forEach(function (q, qi) {
       q.answers.forEach(function (a) {
