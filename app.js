@@ -1,0 +1,483 @@
+/* GEO-аудит — демо, таблица, FAQ, заявка */
+(function () {
+  "use strict";
+
+  var DATA = { faq: null };
+  var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var TG = "dimastarovoitov";
+  var MAIL = "starovojtovdmitrij@outlook.com";
+  var PHONE = "+7 931 392-43-18";
+
+  var VERDICT_LABEL = { brand: "назвали вас", competitor: "назвали конкурента", none: "никого конкретно" };
+  var VERDICT_SYM = { brand: "✓", competitor: "↗", none: "—" };
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function norm(s) {
+    return String(s || "").toLowerCase().replace(/ё/g, "е").replace(/[^a-zа-я0-9 ]+/gi, " ").replace(/\s+/g, " ").trim();
+  }
+  function plural(n, one, few, many) {
+    var a = Math.abs(n) % 100, b = a % 10;
+    if (a > 10 && a < 20) return many;
+    if (b > 1 && b < 5) return few;
+    if (b === 1) return one;
+    return many;
+  }
+
+  function toast(msg) {
+    var t = $("#toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add("on");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove("on"); }, 3200);
+  }
+
+  function getJSON(url) {
+    return fetch(url, { credentials: "same-origin" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status + " " + url);
+      return r.json();
+    });
+  }
+
+  /* ---------- Демо (живой запрос к модели) ---------- */
+  var demoForm = $("#demoForm");
+  var survey = $("#survey");
+  var result = $("#result");
+  var notfound = $("#notfound");
+  var running = false;
+  var lastLive = null;
+
+  var MODE_LABEL = {
+    list: "Список", criteria: "Критерии", skeptic: "Скептик", local: "Локальный", brief: "Кратко"
+  };
+
+  function liveCtx() {
+    return {
+      brand: ($("#fBrand") && $("#fBrand").value || "").trim(),
+      synonyms: ($("#fSyn") && $("#fSyn").value || "").trim(),
+      niche: ($("#fNiche") && $("#fNiche").value || "").trim(),
+      city: ($("#fCity") && $("#fCity").value || "").trim()
+    };
+  }
+
+  function renderSurvey(ctx) {
+    $("#surveyNiche").textContent = ctx.brand + " · " + ctx.city;
+    $("#surveyCount").textContent = "1 / 1";
+    var note = $("#surveyNote");
+    if (note) note.textContent = "Отправляю один запрос в " + GEOEngine.MODEL_LABEL + ": она составит пять вопросов и ответит в пяти режимах. Это займёт 10–20 секунд.";
+    $("#surveyRows").innerHTML = GEOEngine.MODES.map(function (m) {
+      return '<div class="survey-row" data-mode="' + m.id + '"><span class="m">' + esc(m.label) + '</span>' +
+        '<span class="st"><span class="sp"></span><span class="txt">ждёт ответа</span></span></div>';
+    }).join("");
+    survey.hidden = false;
+    result.classList.remove("on");
+    notfound.hidden = true;
+  }
+
+  function markSurveyDone() {
+    $$(".survey-row", $("#surveyRows")).forEach(function (row) {
+      row.classList.add("done");
+      var t = $(".txt", row);
+      if (t) t.textContent = "готово";
+    });
+    $("#surveyCount").textContent = "1 / 1";
+  }
+
+  function renderLive(data) {
+    var st = GEOEngine.statOf(data);
+    var pct = st.total ? Math.round(st.brand / st.total * 100) : 0;
+    lastLive = data;
+
+    $("#resScore").innerHTML = st.brand + '<span> / ' + st.total + '</span>';
+    $("#resCopy").innerHTML = "<b>" + esc(data.brand) + "</b> модель назвала в " + st.brand + " " +
+      plural(st.brand, "ответе", "ответах", "ответах") + " из " + st.total + ". " +
+      "Конкурентов — в " + st.comp + ", никого конкретно — в " + st.none + ".";
+
+    var tag = $("#resTag");
+    if (pct === 0) { tag.textContent = "вас не называют"; }
+    else if (pct < 20) { tag.textContent = "низкая видимость"; }
+    else if (pct < 50) { tag.textContent = "заметно, но нестабильно"; }
+    else { tag.textContent = "высокая видимость"; }
+    tag.style.background = pct >= 50 ? "var(--ok-bg)" : pct >= 20 ? "var(--warn-bg)" : "var(--bad-bg)";
+    tag.style.color = pct >= 50 ? "var(--ok)" : pct >= 20 ? "var(--warn)" : "var(--bad)";
+
+    $("#resNote").innerHTML = (data.cached ? "Этот замер уже был за сегодня — показываю сохранённый результат. " : "") +
+      "Живой ответ модели " + esc(data.model) + ", " + esc(formatDateTime(data.createdAt)) +
+      ". Одна модель в пяти режимах — не пять сервисов. Бесплатный доступ, ответ может быть неполным; названия проверяйте сами.";
+
+    var modes = GEOEngine.MODES;
+    var head = '<tr><th scope="col">Запрос</th>';
+    modes.forEach(function (m) { head += '<th scope="col">' + esc(m.label) + "</th>"; });
+    head += '<th scope="col">Итого</th></tr>';
+    $("#matrixHead").innerHTML = head;
+
+    var body = "";
+    data.queries.forEach(function (q, qi) {
+      body += '<tr><th scope="row"><span class="qi">' + String(qi + 1).padStart(2, "0") + "</span>" + esc(q.text) + "</th>";
+      var hits = 0;
+      var byMode = {};
+      q.answers.forEach(function (a) { byMode[a.mode] = a; });
+      modes.forEach(function (m) {
+        var a = byMode[m.id];
+        if (!a) { body += '<td class="v-none"><span class="sym">—</span>нет</td>'; return; }
+        if (a.verdict === "brand") hits++;
+        var title = a.mentioned && a.mentioned.length ? a.mentioned.join(", ") : "никого конкретно не назвали";
+        body += '<td class="v-' + a.verdict + '" title="' + esc(m.label + ": " + title) + '"><span class="sym">' +
+          VERDICT_SYM[a.verdict] + "</span>" + (a.verdict === "brand" ? "назвали" : a.verdict === "competitor" ? "конкурент" : "нет") + "</td>";
+      });
+      body += '<td class="v-none" style="background:#F4F6F9;color:#33404D">' + hits + " / " + q.answers.length + "</td></tr>";
+    });
+    $("#matrixBody").innerHTML = body;
+
+    var foot = "<tr><td>Итого по режиму</td>";
+    modes.forEach(function (m) {
+      var pm = st.perMode[m.id] || { brand: 0, total: 0 };
+      var p = pm.total ? Math.round(pm.brand / pm.total * 100) : 0;
+      foot += '<td class="v-' + (p >= 50 ? "brand" : p > 0 ? "competitor" : "none") + '">' + p + '%<span style="font-weight:400;opacity:.75;margin-left:4px">(' + pm.brand + "/" + pm.total + ")</span></td>";
+    });
+    foot += '<td style="background:#F4F6F9;color:#33404D">' + pct + "%</td></tr>";
+    $("#matrixFoot").innerHTML = foot;
+
+    var mc = "";
+    data.queries.forEach(function (q, qi) {
+      mc += '<div class="mcard"><div class="mcard-h"><span class="chip-n">' + String(qi + 1).padStart(2, "0") + "</span>" + esc(q.text) + "</div>";
+      q.answers.forEach(function (a) {
+        mc += '<div class="mcard-r"><span class="mm">' + esc(a.modeLabel) + '</span>' +
+          '<span class="mv v-' + a.verdict + '">' + VERDICT_SYM[a.verdict] + " " + VERDICT_LABEL[a.verdict] + "</span></div>";
+      });
+      mc += "</div>";
+    });
+    $("#mcards").innerHTML = mc;
+
+    var answers = "";
+    data.queries.forEach(function (q, qi) {
+      q.answers.forEach(function (a) {
+        var brands = a.mentioned && a.mentioned.length ? a.mentioned.join(" · ") : "—";
+        answers += '<article class="acard">' +
+          '<div class="acard-top"><span class="acard-model">' + esc(a.modeLabel) + '</span><span class="acard-verdict v-' + a.verdict + '">' + VERDICT_LABEL[a.verdict] + "</span></div>" +
+          '<div class="acard-q">запрос ' + String(qi + 1).padStart(2, "0") + " · " + esc(q.text) + "</div>" +
+          '<div class="acard-quote">' + highlightBrand(a.text, data) + "</div>" +
+          '<div class="acard-foot"><span>названы: ' + esc(brands) + '</span><span class="src">' + esc(data.model) + "</span></div>" +
+          "</article>";
+      });
+    });
+    $("#answers").innerHTML = answers;
+
+    suiteReport(data, st, pct);
+    result.classList.add("on");
+    if (!REDUCED) {
+      setTimeout(function () {
+        try { result.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+      }, 120);
+    }
+  }
+
+  function suiteReport(data, st, pct) {
+    var c = GEOEngine.competitorsOf(data);
+    $("#resNote").innerHTML += c.length ? " <b>Чаще всего называют:</b> " + c.slice(0, 4).map(function (x) {
+      return esc(x.name) + " (" + x.n + ")";
+    }).join(", ") + "." : "";
+  }
+
+  function highlightBrand(text, data) {
+    var escaped = esc(text);
+    var keys = ((data && data.keys) || []).slice().sort(function (a, b) { return b.length - a.length; });
+    /* сначала точные совпадения */
+    keys.forEach(function (n) {
+      var safe = String(n).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      if (safe.length < 3) return;
+      try { escaped = escaped.replace(new RegExp(safe, "gi"), function (m) { return '<span class="b">' + m + "</span>"; }); } catch (e) {}
+    });
+    /* затем близкие написания — вручную по словам в кавычках */
+    var parts = escaped.split(/(<span class="b">.*?<\/span>)/g);
+    var out = parts.map(function (chunk) {
+      if (chunk.indexOf('<span class="b">') === 0) return chunk;
+      return chunk.replace(/[«"„]([^»"“<]{2,60})[»"“]|([А-ЯЁA-Z][А-Яа-яЁёA-Za-z0-9\-]+(?:\s+[А-ЯЁA-Z][А-Яа-яЁёA-Za-z0-9\-]+){0,3})/g, function (m, q, bare) {
+        var cand = (q || bare || "").trim();
+        if (!cand) return m;
+        if (window.GEOEngine && window.GEOEngine.looksLikeBrand(cand, keys)) return '<span class="b">' + m + "</span>";
+        return m;
+      });
+    }).join("");
+    return out;
+  }
+
+  function formatDate(iso) {
+    if (!iso) return "";
+    var p = String(iso).slice(0, 10).split("-");
+    if (p.length !== 3) return iso;
+    return p[2] + "." + p[1] + "." + p[0];
+  }
+
+  function formatDateTime(iso) {
+    if (!iso) return "";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return formatDate(iso);
+    var p2 = function (n) { return String(n).padStart(2, "0"); };
+    return p2(d.getDate()) + "." + p2(d.getMonth() + 1) + "." + d.getFullYear() + ", " + p2(d.getHours()) + ":" + p2(d.getMinutes());
+  }
+
+  function showError(msg) {
+    result.classList.remove("on");
+    survey.hidden = true;
+    notfound.hidden = false;
+    var t = $("#nfText");
+    if (t) t.innerHTML = msg ||
+      "Модель не ответила. Попробуйте ещё раз через минуту — бесплатный доступ ограничен по частоте.";
+    notfound.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "center" });
+  }
+
+  function startLive(ctx, force) {
+    if (running) return;
+    var btn = $("#demoBtn");
+    running = true;
+    btn.disabled = true;
+    var original = btn.innerHTML;
+    btn.innerHTML = "Спрашиваю…";
+    renderSurvey(ctx);
+    survey.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "center" });
+
+    GEOEngine.run(ctx, {
+      force: force,
+      onStatus: function (t) {
+        var note = $("#surveyNote");
+        if (note) note.textContent = t;
+      },
+      onRetry: function (sec) {
+        $("#surveyCount").textContent = "ждём " + sec + " с";
+      }
+    }).then(function (data) {
+      markSurveyDone();
+      renderLive(data);
+    }).catch(function (err) {
+      console.error(err);
+      var msg = "Модель не ответила";
+      if (err && (err.status === 402 || err.status === 429)) {
+        msg = "Бесплатный API ограничивает частоту: один запрос примерно в минуту. Подождите и нажмите «Попробовать снова». Расширенный замер без этих ограничений — по заявке.";
+      } else if (err && err.status >= 500) {
+        msg = "Модель сейчас перегружена. Попробуйте через минуту.";
+      } else if (err && /неполн|разобрал|JSON/.test(err.message || "")) {
+        msg = "Модель вернула ответ в неожиданном виде. Попробуйте ещё раз — формулировка запроса та же, а ответ будет другой.";
+      }
+      showError(msg);
+    }).then(function () {
+      running = false;
+      btn.disabled = false;
+      btn.innerHTML = original;
+    });
+  }
+
+  if (demoForm) {
+    demoForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var ctx = liveCtx();
+      if (!ctx.brand) { $("#fBrand").focus(); toast("Назовите компанию — иначе непонятно, кого искать в ответах"); return; }
+      if (!ctx.niche) { $("#fNiche").focus(); toast("Впишите нишу — например, «булочная-кофейня»"); return; }
+      if (!ctx.city) { $("#fCity").focus(); toast("Впишите город или район"); return; }
+      startLive(ctx, false);
+    });
+  }
+
+  var nfRetry = $("#nfRetry");
+  if (nfRetry) nfRetry.addEventListener("click", function () {
+    var ctx = liveCtx();
+    if (!ctx.brand || !ctx.niche || !ctx.city) { demoForm.requestSubmit(); return; }
+    startLive(ctx, true);
+  });
+
+  document.addEventListener("click", function (e) {
+    var chip = e.target.closest(".chip[data-niche]");
+    if (!chip) return;
+    if ($("#fBrand")) $("#fBrand").value = chip.getAttribute("data-brand") || "";
+    if ($("#fSyn")) $("#fSyn").value = chip.getAttribute("data-syn") || "";
+    if ($("#fNiche")) $("#fNiche").value = chip.getAttribute("data-niche") || "";
+    if ($("#fCity")) $("#fCity").value = chip.getAttribute("data-city") || "";
+    $$("#demoChips .chip").forEach(function (x) {
+      x.setAttribute("aria-pressed", x === chip ? "true" : "false");
+    });
+    startLive(liveCtx(), false);
+  });
+
+  var openReportBtn = $("#openReport");
+  if (openReportBtn) openReportBtn.addEventListener("click", function () {
+    if (!lastLive) return;
+    try {
+      sessionStorage.setItem("geo-audit:last-live", JSON.stringify(lastLive));
+      location.href = "report.html?live=1";
+    } catch (e) {
+      toast("Не удалось передать замер в отчёт — попробуйте в другом браузере");
+    }
+  });
+
+  /* ---------- FAQ ---------- */
+  function renderFaq() {
+    var host = $("#faqList");
+    if (!host || !DATA.faq) return;
+    host.innerHTML = DATA.faq.faq.map(function (item, i) {
+      var a = esc(item.a)
+        .replace(/(^|[.!?]\s+)(Нет|нет)(?=[\s.,!—])/g, '$1<span class="faq-no">$2</span>')
+        .replace(/\b(Да|да)\./g, '<span style="color:var(--ok);font-weight:600">$1.</span>');
+      return '<details' + (i === 0 ? " open" : "") + '><summary>' + esc(item.q) + '</summary><div class="faq-a"><p>' + a + "</p></div></details>";
+    }).join("");
+
+    var ld = document.querySelector('script[data-faqld]');
+    if (!ld) {
+      ld = document.createElement("script");
+      ld.type = "application/ld+json";
+      ld.setAttribute("data-faqld", "1");
+      document.head.appendChild(ld);
+    }
+    ld.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": DATA.faq.faq.map(function (x) {
+        return { "@type": "Question", "name": x.q, "acceptedAnswer": { "@type": "Answer", "text": x.a } };
+      })
+    });
+  }
+
+  /* ---------- Заявка ---------- */
+  function leadText(v) {
+    var lines = [
+      "Заявка на GEO-аудит",
+      "Компания: " + v.company,
+      "Ниша: " + v.niche,
+      "Город / район: " + v.city,
+      "Контакт: " + v.contact
+    ];
+    if (v.comment) lines.push("Комментарий: " + v.comment);
+    lines.push("", "Отправлено с geo-audit.surge.sh");
+    return lines.join("\n");
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  var leadForm = $("#leadForm");
+  if (leadForm) {
+    leadForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var v = {
+        company: $("#lCompany").value.trim(),
+        niche: $("#lNiche").value.trim(),
+        city: $("#lCity").value.trim(),
+        contact: $("#lContact").value.trim(),
+        comment: $("#lComment").value.trim()
+      };
+      var status = $("#formStatus");
+      status.className = "form-status";
+      if (!v.company) { $("#lCompany").focus(); status.className = "form-status on warn"; status.textContent = "Нужно название компании — иначе непонятно, кого проверять."; return; }
+      if (!v.niche) { $("#lNiche").focus(); status.className = "form-status on warn"; status.textContent = "Впишите нишу: стоматология, автосервис, барбершоп…"; return; }
+      if (!v.city) { $("#lCity").focus(); status.className = "form-status on warn"; status.textContent = "Впишите город или район."; return; }
+      if (!v.contact) { $("#lContact").focus(); status.className = "form-status on warn"; status.textContent = "Нужен контакт: @username, телефон или почта."; return; }
+
+      var text = leadText(v);
+      copyText(text).then(function (copied) {
+        status.className = "form-status on ok";
+        status.innerHTML = copied
+          ? "Текст заявки скопирован. Открываю Telegram — вставьте его в чат и отправьте."
+          : "Открываю Telegram. Скопируйте текст ниже и отправьте в чат.";
+        if (!copied) {
+          status.innerHTML += '<br><textarea readonly style="margin-top:8px;width:100%;min-height:96px">' + esc(text) + "</textarea>";
+        }
+        window.open("https://t.me/" + TG, "_blank", "noopener");
+        toast("Заявка собрана — вставьте текст в Telegram");
+      });
+    });
+  }
+
+  /* ---------- Scroll spy ---------- */
+  function initSpy() {
+    var links = $$(".rail a, .mchips a").filter(function (a) { return a.getAttribute("href").charAt(0) === "#"; });
+    var map = {};
+    links.forEach(function (a) {
+      var id = a.getAttribute("href").slice(1);
+      if (!map[id]) map[id] = [];
+      map[id].push(a);
+    });
+    var targets = Object.keys(map).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    if (!targets.length || !("IntersectionObserver" in window)) return;
+    var visible = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { visible[en.target.id] = en.isIntersecting ? en.intersectionRatio : 0; });
+      var bestId = null, best = 0;
+      Object.keys(visible).forEach(function (id) { if (visible[id] > best) { best = visible[id]; bestId = id; } });
+      if (!bestId) return;
+      links.forEach(function (a) { a.setAttribute("aria-current", a.getAttribute("href") === "#" + bestId ? "true" : "false"); });
+    }, { rootMargin: "-35% 0px -55% 0px", threshold: [0, .01, .25, .5, 1] });
+    targets.forEach(function (t) { io.observe(t); });
+  }
+
+  /* ---------- Шапка при скролле + появление секций ---------- */
+  function initChrome() {
+    var hdr = $("#hdr");
+    if (hdr) {
+      var onScroll = function () {
+        if (window.scrollY > 8) hdr.classList.add("is-scrolled");
+        else hdr.classList.remove("is-scrolled");
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    }
+    var items = $$(".reveal");
+    if (!items.length) return;
+    if (REDUCED || !("IntersectionObserver" in window)) {
+      items.forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: .08 });
+    items.forEach(function (el) { io.observe(el); });
+    /* страховка: если observer почему-то не сработал, контент всё равно виден */
+    setTimeout(function () {
+      items.forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * 1.2) el.classList.add("in");
+      });
+    }, 1800);
+  }
+
+  /* ---------- init ---------- */
+  function init() {
+    initChrome();
+    initSpy();
+    getJSON("data/faq.json").then(function (faq) {
+      DATA.faq = faq;
+      renderFaq();
+    }).catch(function (err) {
+      console.error(err);
+      var host = $("#faqList");
+      if (host) host.innerHTML = '<p style="color:var(--bad)">Вопросы не загрузились: файл data/faq.json не открылся. Напишите в Telegram — пришлю ответы вручную.</p>';
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
