@@ -352,7 +352,7 @@
       "Контакт: " + v.contact
     ];
     if (v.comment) lines.push("Комментарий: " + v.comment);
-    lines.push("", "Отправлено с geo-audit.surge.sh");
+    lines.push("", "Отправлено с dimastar07.github.io/geo-audit");
     return lines.join("\n");
   }
 
