@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://geo-audit.surge.sh/sitemap.xml
+Sitemap: https://dimastar07.github.io/geo-audit/sitemap.xml
