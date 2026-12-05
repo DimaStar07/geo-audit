@@ -43,9 +43,9 @@ Perplexity), 3 прогона — 225 ответов. Ручная провер�
 для «обучения нейросети» и покупку мест в ответах. Подробнее — /how.html#limits.
 ## Где посмотреть
 
-- Главная и живое демо: https://geo-audit.surge.sh/
-- Что такое GEO-аудит, простыми словами: https://geo-audit.surge.sh/geo-audit.html
-- Методика и границы: https://geo-audit.surge.sh/how.html
+- Главная и живое демо: https://dimastar07.github.io/geo-audit/
+- Что такое GEO-аудит, простыми словами: https://dimastar07.github.io/geo-audit/geo-audit.html
+- Методика и границы: https://dimastar07.github.io/geo-audit/how.html
 
 ## Страницы и разделы
 
