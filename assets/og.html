@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face{font-family:"Manrope";src:url("assets/fonts/manrope-cyr.woff2") format("woff2");font-weight:200 800;font-display:block;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+  @font-face{font-family:"Manrope";src:url("assets/fonts/manrope-lat.woff2") format("woff2");font-weight:200 800;font-display:block;unicode-range:U+0000-00FF}
+  @font-face{font-family:"Lora";src:url("assets/fonts/lora-cyr-i.woff2") format("woff2");font-weight:400 500;font-style:italic;font-display:block;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{width:1200px;height:630px;background:#F5F2EA;overflow:hidden;position:relative;
+    font-family:"Manrope",sans-serif;color:#1C1B17;-webkit-font-smoothing:antialiased}
+  .glow{position:absolute;inset:0;
+    background:radial-gradient(55% 55% at 82% 8%, rgba(206,224,206,.75), transparent 70%),
+               radial-gradient(45% 50% at 4% 96%, rgba(232,222,199,.8), transparent 72%)}
+  .inner{position:absolute;inset:0;padding:64px 72px;display:flex;flex-direction:column}
+  .top{display:flex;align-items:center;gap:16px;margin-bottom:auto}
+  .mark{width:64px;height:64px;border-radius:18px;background:#22392A;display:grid;place-items:center;flex:none}
+  .mark svg{width:40px;height:40px}
+  .brand{font-size:26px;font-weight:800;letter-spacing:-.03em}
+  .brand small{display:block;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#7A7466;margin-top:5px}
+  h1{font-size:76px;line-height:1.02;font-weight:800;letter-spacing:-.045em;max-width:15em}
+  h1 em{font-family:"Lora",serif;font-style:italic;font-weight:400;color:#3B5B45;letter-spacing:-.02em}
+  h1 .no{color:#A84E36;position:relative;white-space:nowrap}
+  h1 .no::after{content:"";position:absolute;left:-3%;right:-3%;top:56%;height:4px;background:#A84E36;opacity:.75;transform:rotate(-1.6deg)}
+  .sub{font-size:27px;line-height:1.42;color:#4A473D;margin-top:26px;max-width:26em}
+  .foot{display:flex;align-items:center;gap:14px;margin-top:auto;font-size:19px;color:#6D6960}
+  .pill{background:#22392A;color:#F7F4EA;border-radius:999px;padding:11px 20px;font-size:18px;font-weight:700}
+  .sprig{position:absolute;right:-30px;bottom:-90px;width:400px;color:#3B5B45;opacity:.18}
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<svg class="sprig" viewBox="0 0 200 260" aria-hidden="true">
+  <path d="M100 250C100 190 96 120 104 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <path d="M104 196c-30-6-48-26-50-56 30 2 48 24 50 56z" fill="currentColor" opacity=".55"/>
+  <path d="M112 168c28-8 44-28 44-58-28 6-44 27-44 58z" fill="currentColor" opacity=".4"/>
+  <path d="M100 128c-24-4-40-20-42-46 24 2 40 20 42 46z" fill="currentColor" opacity=".5"/>
+  <path d="M108 100c22-6 36-22 36-46-22 4-36 22-36 46z" fill="currentColor" opacity=".35"/>
+  <path d="M104 58c-14-2-23-12-24-27 14 1 23 12 24 27z" fill="currentColor" opacity=".45"/>
+</svg>
+
+<div class="inner">
+  <div class="top">
+    <span class="mark"><svg viewBox="0 0 64 64">
+      <path d="M32 52V27" fill="none" stroke="#F0EADC" stroke-width="3.6" stroke-linecap="round"/>
+      <path d="M32 33c0-9 6.4-15.5 15.5-15.5C47.5 26.4 41 33 32 33z" fill="#CFE3CE"/>
+      <path d="M32 41.5c0-7.6-5.4-13-13-13 0 7.6 5.4 13 13 13z" fill="#93B99A"/>
+      <circle cx="47.5" cy="17.5" r="2.4" fill="#C9A227"/>
+    </svg></span>
+    <span class="brand">GEO-аудит<small>нейросети о бизнесе</small></span>
+  </div>
+
+  <h1>Вас <span class="no">нет</span> в ответах нейросетей.<br><em>Сейчас покажем.</em></h1>
+  <p class="sub">15 реальных запросов вашей ниши в ChatGPT, Алисе и GigaChat. Видно, кого называют вместо вас.</p>
+
+  <div class="foot">
+    <span class="pill">Живое демо на сайте</span>
+    <span>Разовый аудит · от 5 000 ₽ · 3 рабочих дня</span>
+  </div>
+</div>
+</body>
+</html>
