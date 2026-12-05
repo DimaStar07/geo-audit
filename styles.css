@@ -562,7 +562,7 @@ footer{border-top:1px solid var(--line);padding:38px 0 46px;color:var(--muted);f
   .demo,.pcard,.card,.checkup,.matrix-wrap{border:1px solid #999;box-shadow:none}
   .acard,.method,.chart-card,.hp-body{background:#fff!important;color:#000!important;border:1px solid #999}
   .hero-panel,.hp-top,.hp-foot{background:#fff!important;color:#000!important;border:1px solid #999!important}
-  .hp-title,.hp-live,.hp-q,.hp-ans,.hp-tag,.hp-foot b,.acard-quote,.acard-model,.acard-q,.acard-foot,.chart-top b,.chart-top span,.chart-note,.mitem h4,.mn{color:#000!important}
+  .hp-title,.hp-live,.hp-q,.hp-ans,.hp-tag,.hp-foot b,.acard-quote,.acard-model,.acard-q,.acard-foot,.chart-top b,.chart-top span,.chart-note,.mitem h3.sub,.mn{color:#000!important}
   .hp-tag,.hp-miss,.method,.mitem{background:#fff!important;border-color:#bbb!important}
   .hp-miss,.hp-miss span{color:#000!important;text-decoration:none}
   .method h2{color:#000!important}
