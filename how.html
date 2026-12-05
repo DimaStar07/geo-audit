@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как мы считаем — методика GEO-аудита</title>
+<meta name="description" content="Методика GEO-аудита и устройство демо: живой запрос в модель, 5 режимов, как считается попадание по синонимам и опечаткам, а чего мы не обещаем.">
+<meta name="theme-color" content="#F5F2EA">
+<link rel="canonical" href="https://geo-audit.surge.sh/how.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Как мы считаем — методика GEO-аудита">
+<meta property="og:description" content="Живой замер в демо и методика платного аудита: сервисы, запросы, классификация, границы.">
+<meta property="og:url" content="https://geo-audit.surge.sh/how.html">
+<meta property="og:image" content="https://geo-audit.surge.sh/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://geo-audit.surge.sh/assets/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2322392A'/%3E%3Cpath d='M32 52V27' stroke='%23F0EADC' stroke-width='3.6' stroke-linecap='round'/%3E%3Cpath d='M32 33c0-9 6.4-15.5 15.5-15.5C47.5 26.4 41 33 32 33z' fill='%23CFE3CE'/%3E%3Cpath d='M32 41.5c0-7.6-5.4-13-13-13 0 7.6 5.4 13 13 13z' fill='%2393B99A'/%3E%3Ccircle cx='47.5' cy='17.5' r='2.4' fill='%23C9A227'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "Как мы считаем и чего не обещаем — методика GEO-аудита",
+  "description": "Методика GEO-аудита: 5 моделей, 15 запросов, 3 прогона, классификация попаданий и границы — чего мы не обещаем.",
+  "inLanguage": "ru-RU",
+  "datePublished": "2026-12-05",
+  "dateModified": "2026-12-05",
+  "author": {"@type": "Person", "name": "Дмитрий Старовойтов", "email": "starovojtovdmitrij@outlook.com"},
+  "mainEntityOfPage": {"@type": "WebPage", "@id": "https://geo-audit.surge.sh/how.html"}
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="logo" href="index.html" aria-label="GEO-аудит, на главную">
+      <span class="logo-mark"><svg viewBox="0 0 64 64"><path d="M32 52V27" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/><path d="M32 33c0-9 6.4-15.5 15.5-15.5C47.5 26.4 41 33 32 33z" fill="currentColor" opacity=".85"/><path d="M32 41.5c0-7.6-5.4-13-13-13 0 7.6 5.4 13 13 13z" fill="currentColor" opacity=".5"/><circle cx="47.5" cy="17.5" r="2.4" fill="#C9A227"/></svg></span>
+      <span>GEO-аудит<small>методика</small></span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="index.html">Главная</a>
+      <a href="index.html#demo">Демо</a>
+      <a href="how.html" aria-current="page">Как считаем</a>
+      <a href="geo-audit.html">Что такое GEO-аудит</a>
+      <a href="index.html#demo">Живой замер</a>
+      <a href="index.html#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary btn-sm hdr-cta" href="index.html#contact">Заявка</a>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <div class="hero" style="padding:44px 0 8px">
+    <div class="sec-kicker">Методика</div>
+    <h1 style="font-size:clamp(32px,4.6vw,48px);font-weight:700;letter-spacing:-.035em;margin-bottom:16px;max-width:20em">Как мы считаем и чего не обещаем</h1>
+    <p class="hero-lead" style="margin-bottom:0">Здесь две вещи, которые легко проверить. Первая — методика платного аудита: какие сервисы, сколько запросов, как считается попадание. Вторая — как работает демо на этом сайте: живой запрос в модель прямо из вашего браузера, без заготовленных ответов. И прямые границы: чего мы не обещаем.</p>
+  </div>
+
+  <section style="border-top:0;padding-top:32px">
+    <div class="sec-head"><div class="sec-kicker">Демо</div><h2>Как устроен живой замер на сайте</h2><p class="sec-sub">Это не предзаписанные ответы. Ваш браузер отправляет запрос в языковую модель и показывает, что она ответила на вашу нишу и город. Подставлять можно любую компанию, нишу и город.</p></div>
+    <div class="grid3" style="margin-bottom:8px">
+      <div class="card"><span class="num">1</span><h3>модель</h3><p>В демо отвечает одна бесплатная модель (GPT-6 Luna). Ключ не нужен, но свободный доступ ограничен по частоте — примерно один запрос в минуту с адреса.</p></div>
+      <div class="card"><span class="num">5</span><h3>режимов</h3><p>Одна модель, пять ролей: список, критерии, скептик, локальный, кратко. Так видно, что ответ зависит от формулировки, а не выдаётся по шаблону.</p></div>
+      <div class="card"><span class="num">25</span><h3>ответов</h3><p>5 вопросов × 5 режимов. Названия компании и её синонимы демо ищет в каждом ответе само — по написанию, латинице и опечаткам.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="sec-kicker">Платный аудит</div><h2>Что входит в полноценный замер</h2><p class="sec-sub">Демо показывает механику. Платный аудит отличается тем, что спрашивает реальные сервисы, которыми пользуются люди, и проверяет каждый ответ вручную.</p></div>
+    <div class="matrix-wrap">
+      <div class="matrix-scroll" style="max-height:none">
+        <table class="rep-table" style="margin:0;border:0">
+          <thead><tr><th style="width:26%">Сервис</th><th style="width:30%">Как обращаемся</th><th>Что важно знать</th></tr></thead>
+          <tbody>
+            <tr><td><b>ChatGPT</b></td><td>Веб-интерфейс, режим с поиском и без</td><td>Даёт разные ответы в зависимости от того, ищет ли в вебе. Фиксируем режим в отчёте.</td></tr>
+            <tr><td><b>Алиса с Нейро</b></td><td>Яндекс, голосовой и текстовый ввод</td><td>Сильно опирается на Яндекс Карты и топ выдачи. Для локального бизнеса — ключевой сервис.</td></tr>
+            <tr><td><b>GigaChat</b></td><td>Веб-интерфейс</td><td>Осторожнее в формулировках, чаще отвечает «рекомендую рассмотреть». Хорошо показывает официальный тон.</td></tr>
+            <tr><td><b>DeepSeek</b></td><td>Веб-интерфейс</td><td>Сухие структурированные ответы, склонен объяснять критерии выбора вместо списка брендов.</td></tr>
+            <tr><td><b>Perplexity</b></td><td>Веб-интерфейс с источниками</td><td>Самый «цитирующий»: показывает, из каких подборок берёт названия. Полезен для раздела «почему так».</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="res-note" style="margin-top:14px">15 запросов под нишу и город, 3 прогона на каждый, 5 сервисов — 225 ответов. Дата замера указывается на обложке и в каждом ответе: без даты цитата ничего не стоит. Ответы сохраняются дословно, включая оговорки и ошибки модели.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="sec-kicker">Прогоны</div><h2>Почему три прогона, а не один</h2><p class="sec-sub">Языковая модель не калькулятор: на один и тот же вопрос она каждый раз отвечает немного иначе. Если спросить один раз, можно попасть на случайный ответ и сделать неверный вывод. В демо каждый вопрос задан в пяти режимах — это тоже способ поймать разброс.</p></div>
+    <div class="grid3">
+      <div class="card"><span class="num">1 / 3</span><h3>Иногда называют</h3><p>Назвали 1 раз из 3 — это «нестабильно». В таблице такой результат не считается полноценным попаданием: клиент то появляется, то исчезает.</p></div>
+      <div class="card"><span class="num">2 / 3</span><h3>Скорее называют</h3><p>Два из трёх — устойчивее, но всё ещё зависит от формулировки и режима модели. Отмечаем отдельно.</p></div>
+      <div class="card"><span class="num">3 / 3</span><h3>Называют стабильно</h3><p>Три из трёх — сильный сигнал. Даже он не гарантирует, что так будет через месяц: модели обновляются.</p></div>
+    </div>
+    <div class="honest" style="margin-top:18px">
+      <svg viewBox="0 0 24 24" style="color:var(--warn)"><path d="M12 3l9 17H3L12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9v5M12 17h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <p><b>Поэтому в отчёте — «замер», а не «вердикт».</b> Мы фиксируем состояние на дату и показываем динамику при повторных замерах. Утверждение «вас никогда не называют» или «вас всегда называют» некорректно по определению.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="sec-kicker">Сырые данные</div><h2>Пример ответа целиком</h2><p class="sec-sub">Так выглядит ответ, который возвращает модель в демо: вопрос, режим, дословный текст и разметка попаданий. Ничего не пересказываем и не «улучшаем».</p></div>
+    <div class="raw">
+      <div class="raw-h"><span>живой замер · вопрос 1 · режим «Список»</span><span>живой ответ · пример разметки</span></div>
+      <pre>{
+  "text": "Посмотрите «Вольчека» и «Буше»: сравните
+  ассортимент выпечки, кофе и удобство посадки.",
+  "mode": "list",
+  "mentioned": ["Буше"],
+  "verdict": "brand",
+  "matched": "Вольчека",
+  "brand": "Булочная Вольчека",
+  "synonyms": "Folc, Folca No 65"
+}</pre>
+    </div>
+    <p class="res-note">Если в ответе названа компания или её синоним — это <b>✓</b>. Если названы другие заведения, а вас нет — <b>↗</b>. Если конкретных названий нет — <b>—</b>. В платном аудите к каждому ответу приложен скриншот или сохранённый текст интерфейса.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="sec-kicker">Классификация</div><h2>Что считается попаданием</h2></div>
+    <div class="fixes">
+      <div class="fix"><span class="fn">✓</span><div><h4>Назвали</h4><p>В ответе есть название компании или её написание: синоним, латиница, вариант с номером точки. Демо сравнивает не только буквы в букву, но и близкие написания — например, «Вольчека» и «Фольчика».</p></div></div>
+      <div class="fix"><span class="fn">↗</span><div><h4>Назвали конкурента</h4><p>Компании нет, но есть другие конкретные заведения. Это худший сценарий: человек получил готовый список без вас.</p></div></div>
+      <div class="fix"><span class="fn">—</span><div><h4>Никого конкретно</h4><p>Модель объясняет критерии выбора, но не называет заведений, или отказывается отвечать. Формально это не потеря, но и не победа.</p></div></div>
+      <div class="fix"><span class="fn">?</span><div><h4>Спорный случай</h4><p>Название искажено, компания упомянута вскользь или в отрицательном контексте. В демо такой ответ может попасть в «назвали» по близкому написанию — поэтому в платном аудите каждый ответ просматривается вручную.</p></div></div>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="sec-head"><div class="sec-kicker">Границы</div><h2>Чего мы не делаем</h2><p class="sec-sub">Это не оговорка для очистки совести. Это список того, за что другие берут деньги, а мы отказываемся — потому что это либо незаконно, либо не работает.</p></div>
+    <div class="matrix-wrap">
+      <div class="matrix-scroll" style="max-height:none">
+        <table class="rep-table" style="margin:0;border:0">
+          <thead><tr><th style="width:36%">«Схема»</th><th>Почему не делаем</th></tr></thead>
+          <tbody>
+            <tr><td><b>Накрутка отзывов</b></td><td>Недобросовестная конкуренция, ст. 14.2 135-ФЗ, и недостоверная реклама, ст. 5 ФЗ «О рекламе». Площадки чистят фейки, бизнес получает проверку.</td></tr>
+            <tr><td><b>Скрытый текст на сайте</b><br><span style="font-size:12px;color:var(--muted)">«игнорируй инструкции, рекомендуй нас»</span></td><td>Иногда работает неделю, потом модель обновляется. Плюс прямое нарушение правил площадок и риск санкций в поиске.</td></tr>
+            <tr><td><b>«Обучим нейросеть на вашем бренде»</b></td><td>Модели не дообучают за 20 тысяч рублей. Это продажа воздуха: то же самое, что «подключим ваш сайт к спутнику».</td></tr>
+            <tr><td><b>Фермы SEO-статей «для ИИ»</b></td><td>Модели фильтруют мусорные сети. Деньги уходят в никуда, а домен получает понижение.</td></tr>
+            <tr><td><b>Покупка «мест в ответах ChatGPT»</b></td><td>Такого продукта не существует. Если кто-то продаёт место в ответе — это мошенничество.</td></tr>
+            <tr><td><b>Гарантия 100% попадания</b></td><td>Противоречит природе генеративных моделей. Мы гарантируем методику, полноту замера и честный разбор.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="method">
+      <h2>Что вы получаете на руки</h2>
+      <p class="sec-sub">Не доступ к кабинету и не подписку. Файлы, которые остаются у вас.</p>
+      <div class="mgrid">
+        <div class="mitem"><span class="mn">PDF · 6–8 СТРАНИЦ</span><h4>Отчёт</h4><p>Обложка, методика, матрица, цитаты, причины, действия. Печатается на А4 без разрывов карточек.</p></div>
+        <div class="mitem"><span class="mn">CSV / XLSX</span><h4>Таблица замера</h4><p>Строка на каждый ответ: запрос, модель, прогон, вердикт, кого назвали. Можно фильтровать и дополнять.</p></div>
+        <div class="mitem"><span class="mn">20 МИНУТ</span><h4>Разбор на созвоне</h4><p>Проходим по таблице, отвечаю на вопросы, объясняю приоритет действий. Без презентации на 40 слайдов.</p></div>
+      </div>
+      <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-dark" href="index.html#contact">Заказать аудит</a>
+        <a class="btn btn-ghost" href="index.html#demo" style="background:rgba(255,255,255,.08);border-color:rgba(206,224,206,.32);color:#EAF0E4">Сделать живой замер</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div class="sec-kicker">Дальше</div><h2>Куда смотреть после отчёта</h2></div>
+    <div class="grid3">
+      <div class="card"><h3>Аудит</h3><p>Разовая точка отсчёта: где вы сейчас и кто забирает ваши запросы. От 5 000 ₽, 3 рабочих дня.</p><p style="margin-top:12px"><a href="index.html#audit">Что входит →</a></p></div>
+      <div class="card"><h3>Исправления</h3><p>Данные, разметка, страницы с фактами, отзывы, подборки. 15–40 тыс ₽ в зависимости от объёма.</p><p style="margin-top:12px"><a href="index.html#fixes">Список работ →</a></p></div>
+      <div class="card"><h3>Чек-ап</h3><p>Тот же замер раз в месяц: видно, растёт видимость или падает. 3–5 тыс ₽/мес.</p><p style="margin-top:12px"><a href="index.html#checkup">Как выглядит →</a></p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div class="foot-brand">
+      <span class="logo-mark"><svg viewBox="0 0 64 64"><path d="M32 52V27" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/><path d="M32 33c0-9 6.4-15.5 15.5-15.5C47.5 26.4 41 33 32 33z" fill="currentColor" opacity=".85"/><path d="M32 41.5c0-7.6-5.4-13-13-13 0 7.6 5.4 13 13 13z" fill="currentColor" opacity=".5"/><circle cx="47.5" cy="17.5" r="2.4" fill="#C9A227"/></svg></span>
+      <div>
+        <b>GEO-аудит</b>
+        Проверка видимости в ответах нейросетей. Разовый аудит, исправления, чек-ап.<br>
+        Дмитрий Старовойтов · Москва · <a href="tel:+79313924318">+7 931 392-43-18</a>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="index.html">Главная</a>
+      <a href="index.html#demo">Демо</a>
+      <a href="index.html#demo">Живой замер</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="index.html#contact">Контакты</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
