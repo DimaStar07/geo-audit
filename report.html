@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Отчёт GEO-аудита — что модель отвечает о компании</title>
+<meta name="description" content="Отчёт GEO-аудита по вашему живому замеру: матрица попаданий, цитаты ответов модели, причины и пять действий. Готов к печати на А4.">
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#F5F2EA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2322392A'/%3E%3Cpath d='M32 52V27' stroke='%23F0EADC' stroke-width='3.6' stroke-linecap='round'/%3E%3Cpath d='M32 33c0-9 6.4-15.5 15.5-15.5C47.5 26.4 41 33 32 33z' fill='%23CFE3CE'/%3E%3Cpath d='M32 41.5c0-7.6-5.4-13-13-13 0 7.6 5.4 13 13 13z' fill='%2393B99A'/%3E%3Ccircle cx='47.5' cy='17.5' r='2.4' fill='%23C9A227'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#rep">К отчёту</a>
+
+<header class="hdr no-print">
+  <div class="hdr-in">
+    <a class="logo" href="index.html" aria-label="GEO-аудит, на главную">
+      <span class="logo-mark"><svg viewBox="0 0 64 64"><path d="M32 52V27" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/><path d="M32 33c0-9 6.4-15.5 15.5-15.5C47.5 26.4 41 33 32 33z" fill="currentColor" opacity=".85"/><path d="M32 41.5c0-7.6-5.4-13-13-13 0 7.6 5.4 13 13 13z" fill="currentColor" opacity=".5"/><circle cx="47.5" cy="17.5" r="2.4" fill="#C9A227"/></svg></span>
+      <span>GEO-аудит<small>отчёт по замеру</small></span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="index.html">Главная</a>
+      <a href="index.html#demo">Демо</a>
+      <a href="how.html">Как считаем</a>
+      <a href="index.html#contact">Заявка</a>
+    </nav>
+    <button class="btn btn-primary btn-sm hdr-cta" type="button" id="printBtn">
+      <svg viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 18H5a2 2 0 01-2-2v-4a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2h-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><rect x="7" y="14" width="10" height="7" rx="1" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      Печать / PDF
+    </button>
+  </div>
+</header>
+
+<main class="wrap" id="rep">
+  <div class="print-bar no-print">
+    <div class="pb-l">Это отчёт по вашему живому замеру: модель отвечала сейчас, в вашем браузере. Не пример и не заготовка.</div>
+    <div class="pb-r">
+      <a class="btn btn-ghost btn-sm" href="index.html#demo">Новый замер</a>
+      <a class="btn btn-dark btn-sm" href="index.html#contact">Заказать расширенный аудит</a>
+    </div>
+  </div>
+
+  <div class="report-head">
+    <div class="report-kicker">
+      <span>GEO-АУДИТ · ЖИВОЙ ЗАМЕР</span>
+      <span id="repDate">замер —</span>
+    </div>
+    <h1 class="report-title" id="repTitle">Что модель отвечает о компании</h1>
+    <p class="report-sub" id="repSub">—</p>
+  </div>
+
+  <div class="report-meta">
+    <div><b>Компания</b><span id="mBrand">—</span></div>
+    <div><b>Ниша</b><span id="mNiche">—</span></div>
+    <div><b>География</b><span id="mCity">—</span></div>
+    <div><b>Синонимы</b><span id="mSyn">—</span></div>
+    <div><b>Модель</b><span id="mModel">—</span></div>
+    <div><b>Дата замера</b><span id="mDate">—</span></div>
+  </div>
+
+  <div id="repBody">
+    <p style="color:var(--muted)">Загружаю отчёт…</p>
+  </div>
+
+  <div class="rep-foot">
+    <span>Отчёт сформирован <span id="repGenerated">—</span>, данные на <span id="repDataDate">04.12.2026</span>.</span>
+    <span>GEO-аудит · geo-audit.surge.sh · живой замер</span>
+  </div>
+</main>
+
+<div class="print-footer" id="printFooter">GEO-аудит · geo-audit.surge.sh · сформирован — · данные на 04.12.2026</div>
+
+<script src="report.js"></script>
+</body>
+</html>
