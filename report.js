@@ -87,7 +87,7 @@
     var now = new Date();
     var gen = String(now.getDate()).padStart(2, "0") + "." + String(now.getMonth() + 1).padStart(2, "0") + "." + now.getFullYear();
     $("repGenerated").textContent = gen;
-    $("printFooter").textContent = "GEO-аудит · geo-audit.surge.sh · сформирован " + gen + " · замер " + fmtDate(data.createdAt);
+    $("printFooter").textContent = "GEO-аудит · dimastar07.github.io/geo-audit · сформирован " + gen + " · замер " + fmtDate(data.createdAt);
 
     var matrix = '<div class="rsec avoid">' +
       "<h2>2. Таблица попаданий</h2>" +
