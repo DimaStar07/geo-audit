@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Как мы считаем — методика GEO-аудита</title>
 <meta name="description" content="Методика GEO-аудита и устройство демо: живой запрос в модель, 5 режимов, как считается попадание по синонимам и опечаткам, а чего мы не обещаем.">
-<meta name="theme-color" content="#F5F2EA">
+<meta name="theme-color" content="#FAFBFC">
 <link rel="canonical" href="https://dimastar07.github.io/geo-audit/how.html">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="ru_RU">
@@ -17,7 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://dimastar07.github.io/geo-audit/assets/og.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2322392A'/%3E%3Cpath d='M32 52V27' stroke='%23F0EADC' stroke-width='3.6' stroke-linecap='round'/%3E%3Cpath d='M32 33c0-9 6.4-15.5 15.5-15.5C47.5 26.4 41 33 32 33z' fill='%23CFE3CE'/%3E%3Cpath d='M32 41.5c0-7.6-5.4-13-13-13 0 7.6 5.4 13 13 13z' fill='%2393B99A'/%3E%3Ccircle cx='47.5' cy='17.5' r='2.4' fill='%23C9A227'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230B1D32'/%3E%3Cpath d='M14 44l12-20 9 12 13-22' fill='none' stroke='%23FF7A1A' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='48' cy='14' r='4.2' fill='%23FF7A1A'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
 {
@@ -39,7 +39,7 @@
 <header class="hdr">
   <div class="hdr-in">
     <a class="logo" href="index.html">
-      <span class="logo-mark"><svg viewBox="0 0 64 64"><path d="M32 52V27" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/><path d="M32 33c0-9 6.4-15.5 15.5-15.5C47.5 26.4 41 33 32 33z" fill="currentColor" opacity=".85"/><path d="M32 41.5c0-7.6-5.4-13-13-13 0 7.6 5.4 13 13 13z" fill="currentColor" opacity=".5"/><circle cx="47.5" cy="17.5" r="2.4" fill="#C9A227"/></svg></span>
+      <span class="logo-mark"><svg viewBox="0 0 64 64"><path d="M14 44l12-20 9 12 13-22" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="14" r="4.2" fill="currentColor"/></svg></span>
       <span>GEO-аудит<small>методика</small></span>
     </a>
     <nav class="nav" aria-label="Основная навигация">
@@ -55,7 +55,7 @@
 </header>
 
 <main id="main" class="wrap">
-  <div class="hero" style="padding:44px 0 8px">
+  <div class="hero hero-plain" style="padding:44px 0 8px">
     <div class="sec-kicker">Методика</div>
     <h1 style="font-size:clamp(32px,4.6vw,48px);font-weight:700;letter-spacing:-.035em;margin-bottom:16px;max-width:20em">Как мы считаем и чего не обещаем</h1>
     <p class="hero-lead" style="margin-bottom:0">Здесь две вещи, которые легко проверить. Первая — методика платного аудита: какие сервисы, сколько запросов, как считается попадание. Вторая — как работает демо на этом сайте: живой запрос в модель прямо из вашего браузера, без заготовленных ответов. И прямые границы: чего мы не обещаем.</p>
@@ -94,11 +94,11 @@
     <div class="grid3">
       <div class="card"><span class="num">1 / 3</span><h3>Иногда называют</h3><p>Назвали 1 раз из 3 — это «нестабильно». В таблице такой результат не считается полноценным попаданием: клиент то появляется, то исчезает.</p></div>
       <div class="card"><span class="num">2 / 3</span><h3>Скорее называют</h3><p>Два из трёх — устойчивее, но всё ещё зависит от формулировки и режима модели. Отмечаем отдельно.</p></div>
-      <div class="card"><span class="num">3 / 3</span><h3>Называют стабильно</h3><p>Три из трёх — сильный сигнал. Даже он не гарантирует, что так будет через месяц: модели обновляются.</p></div>
+      <div class="card"><span class="num">3 / 3</span><h3>Называют стабильно</h3><p>Три из трёх — сильный сигнал, который стоит закрепить повторным замером через месяц.</p></div>
     </div>
     <div class="honest" style="margin-top:18px">
       <svg viewBox="0 0 24 24" style="color:var(--warn)"><path d="M12 3l9 17H3L12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 9v5M12 17h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <p><b>Поэтому в отчёте — «замер», а не «вердикт».</b> Мы фиксируем состояние на дату и показываем динамику при повторных замерах. Утверждение «вас никогда не называют» или «вас всегда называют» некорректно по определению.</p>
+      <p><b>Поэтому в отчёте — «замер», а не «вердикт».</b> Мы фиксируем состояние на дату и показываем динамику при повторных замерах. Один прогон не описывает картину целиком, поэтому их три.</p>
     </div>
   </section>
 
@@ -142,7 +142,7 @@
             <tr><td><b>«Обучим нейросеть на вашем бренде»</b></td><td>Модели не дообучают за 20 тысяч рублей. Это продажа воздуха: то же самое, что «подключим ваш сайт к спутнику».</td></tr>
             <tr><td><b>Фермы SEO-статей «для ИИ»</b></td><td>Модели фильтруют мусорные сети. Деньги уходят в никуда, а домен получает понижение.</td></tr>
             <tr><td><b>Покупка «мест в ответах ChatGPT»</b></td><td>Такого продукта не существует. Если кто-то продаёт место в ответе — это мошенничество.</td></tr>
-            <tr><td><b>Гарантия 100% попадания</b></td><td>Противоречит природе генеративных моделей. Мы гарантируем методику, полноту замера и честный разбор.</td></tr>
+            <tr><td><b>Обещание «вечного» места в ответе</b></td><td>Генеративные модели отвечают заново при каждом запросе. Мы отвечаем за методику, полноту замера и честный разбор.</td></tr>
           </tbody>
         </table>
       </div>
@@ -178,7 +178,7 @@
 <footer>
   <div class="wrap foot-in">
     <div class="foot-brand">
-      <span class="logo-mark"><svg viewBox="0 0 64 64"><path d="M32 52V27" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/><path d="M32 33c0-9 6.4-15.5 15.5-15.5C47.5 26.4 41 33 32 33z" fill="currentColor" opacity=".85"/><path d="M32 41.5c0-7.6-5.4-13-13-13 0 7.6 5.4 13 13 13z" fill="currentColor" opacity=".5"/><circle cx="47.5" cy="17.5" r="2.4" fill="#C9A227"/></svg></span>
+      <span class="logo-mark"><svg viewBox="0 0 64 64"><path d="M14 44l12-20 9 12 13-22" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="14" r="4.2" fill="currentColor"/></svg></span>
       <div>
         <b>GEO-аудит</b>
         Проверка видимости в ответах нейросетей. Диагностика, внедрение, сопровождение.<br>
