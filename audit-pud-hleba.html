@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GEO-аудит: «Пуд хлеба», Московский пр. 76 — отчёт</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{--paper:#F5F2EA;--card:#FBFAF5;--ink:#1E2A22;--forest:#22392A;--moss:#3B5B45;--sage:#93B99A;--muted:#6D6960;--line:#DED8C8;--line2:#EAE5D7;--gold:#C9A227;--bad:#A84E36}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:Manrope,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:940px;margin:0 auto;padding:0 24px}
+header.top{border-bottom:1px solid var(--line);background:rgba(245,242,234,.92)}
+.topin{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;font-size:12.5px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;letter-spacing:-.02em;font-size:14px}
+.brand svg{width:26px;height:26px;color:var(--forest)}
+.meta-top{color:var(--muted);font-size:11.5px;text-align:right}
+.cover{padding:46px 0 30px;border-bottom:1px solid var(--line)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#7A6432;background:#FBF6E7;border:1px solid #E6D8B4;padding:7px 12px;border-radius:999px;margin-bottom:20px}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+h1{font-size:clamp(29px,4.4vw,44px);line-height:1.06;letter-spacing:-.045em;font-weight:800;margin-bottom:16px}
+h1 em{font-style:normal;color:var(--moss)}
+.lead{font-size:16px;color:#454235;max-width:40em}
+.metagrid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:28px}
+.metagrid div{background:var(--card);padding:13px 15px}
+.metagrid b{display:block;font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;font-weight:800}
+.metagrid span{font-size:13px;font-weight:600;line-height:1.35;display:block}
+section{padding:40px 0 6px;border-top:1px solid var(--line);margin-top:36px}
+section:first-of-type{border-top:0;margin-top:0}
+h2{font-size:clamp(22px,2.9vw,29px);letter-spacing:-.035em;font-weight:800;margin-bottom:8px;line-height:1.15}
+h2 .n{color:#B5AD97;margin-right:10px;font-variant-numeric:tabular-nums}
+.sub{font-size:14px;color:var(--muted);margin-bottom:18px;max-width:44em}
+p{font-size:14.5px;color:#3F3C33;margin-bottom:13px;max-width:46em}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 8px}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px}
+.kpi b{display:block;font-size:31px;font-weight:800;letter-spacing:-.045em;line-height:1;color:var(--forest)}
+.kpi b.bad{color:var(--bad)}
+.kpi small{display:block;font-size:11px;color:var(--muted);margin-top:8px;line-height:1.35}
+.mapbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;margin:18px 0 8px}
+.mapbox svg,.mapbox img{display:block;width:100%;height:auto;border-radius:10px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:11.5px;color:var(--muted);padding:8px 6px 2px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:9px;height:9px;border-radius:50%;display:block}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:16px 0 6px}
+th{background:#F0ECE0;text-align:left;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:#6D6960;padding:9px 10px;border-bottom:1px solid var(--line);font-weight:800}
+td{padding:11px 10px;border-bottom:1px solid var(--line2);vertical-align:top}
+td.num{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.scroll{overflow-x:auto}
+.bars{margin:18px 0 4px}
+.barrow{display:grid;grid-template-columns:160px 1fr 44px;gap:12px;align-items:center;margin-bottom:9px;font-size:12.5px}
+.track{height:9px;background:#EAE5D7;border-radius:6px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--sage),var(--moss))}
+.track i.gold{background:linear-gradient(90deg,#E3C98E,#C9A227)}
+.quote{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--sage);border-radius:10px;padding:13px 16px;margin-bottom:10px}
+.quote b{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;font-weight:800}
+.quote p{margin:0;font-size:13.5px;color:#3F3C33}
+.season{background:var(--forest);border-radius:18px;padding:20px 18px 12px;margin:18px 0 6px;box-shadow:0 18px 40px -24px rgba(20,35,26,.5)}
+.season h4{color:#EAF0E4;font-size:13px;margin-bottom:2px;font-weight:700}
+.season .snote{color:#93A994;font-size:10.5px;margin-bottom:10px}
+.season svg{display:block;width:100%;height:auto}
+.season-foot{display:flex;justify-content:space-between;gap:12px;font-size:10.5px;color:#93A994;flex-wrap:wrap;margin-top:6px}
+.prio{display:grid;gap:10px;margin:16px 0 4px}
+.pitem{display:flex;gap:13px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 17px}
+.pn{flex:none;width:27px;height:27px;border-radius:8px;background:var(--forest);color:#F7F4EA;display:grid;place-items:center;font-weight:800;font-size:11.5px}
+.pitem h3{font-size:14.5px;margin-bottom:4px;letter-spacing:-.01em}
+.pitem p{font-size:12.5px;color:var(--muted);margin:0}
+.eff{display:inline-block;margin-top:8px;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:#3B5B45;background:#EDF3E6;border-radius:999px;padding:4px 9px}
+.note{background:#FBF6E7;border:1px solid #E6D8B4;border-radius:14px;padding:16px 18px;margin:24px 0 0;font-size:12.5px;color:#6B5A31;line-height:1.6}
+.note b{color:#4E401F}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 4px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 17px}
+.box h3{font-size:13.5px;margin-bottom:7px}
+.box p{font-size:12.5px;margin:0;color:var(--muted)}
+.box .big{font-size:24px;font-weight:800;color:var(--forest);letter-spacing:-.03em;display:block;margin-bottom:4px}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:22px 0 40px;font-size:11.5px;color:var(--muted)}
+footer b{color:var(--ink)}
+@media(max-width:700px){
+ .metagrid{grid-template-columns:1fr 1fr}
+ .kpi{grid-template-columns:1fr 1fr}
+ .grid2{grid-template-columns:1fr}
+ .barrow{grid-template-columns:120px 1fr 38px;font-size:11.5px}
+ .topin{flex-direction:column;align-items:flex-start;gap:8px}
+ .meta-top{text-align:left}
+}
+@media print{
+ body{background:#fff}
+ header.top{display:none}
+ section{page-break-inside:avoid}
+ .season{box-shadow:none}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topin">
+  <div class="brand">
+    <svg viewBox="0 0 64 64"><path d="M32 52V27" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/><path d="M32 33c0-9 6.4-15.5 15.5-15.5C47.5 26.4 41 33 32 33z" fill="currentColor" opacity=".85"/><path d="M32 41.5c0-7.6-5.4-13-13-13 0 7.6 5.4 13 13 13z" fill="currentColor" opacity=".5"/><circle cx="47.5" cy="17.5" r="2.4" fill="#C9A227"/></svg>
+    <span>GEO-аудит · отчёт</span>
+  </div>
+  <div class="meta-top">Замер 6 декабря 2026 · модель gpt-6-luna-classic · 19 ответов</div>
+</div></header>
+
+<div class="wrap">
+  <div class="cover">
+    <div class="eyebrow"><i></i>Диагностика видимости в нейросетях</div>
+    <h1>«Пуд хлеба», Московский&nbsp;76:<br><em>0 из 19 ответов</em></h1>
+    <p class="lead">Пекарня стоит в 76 метрах от метро «Фрунзенская», работает с 2016 года, имеет 4,4 на Яндекс Картах по 757 оценкам. И при этом ни одна модель ни разу её не назвала. Отчёт о том, кто забирает её запросы, что происходит вокруг точки и что с этим делать.</p>
+    <div class="metagrid">
+      <div><b>Компания</b><span>Пуд хлеба (сеть)</span></div>
+      <div><b>Адрес</b><span>Московский пр., 76</span></div>
+      <div><b>Ниша</b><span>пекарня-кондитерская</span></div>
+      <div><b>Метро</b><span>Фрунзенская · 76 м</span></div>
+    </div>
+  </div>
+
+  <section>
+    <h2><span class="n">01</span>Резюме</h2>
+    <p class="sub">Четыре цифры, которые описывают положение точки.</p>
+    <div class="kpi">
+      <div><b class="bad">0 / 19</b><small>ответов, где модель назвала «Пуд хлеба»</small></div>
+      <div><b>93</b><small>пекарни и кофейни в радиусе 1,5 км</small></div>
+      <div><b>10</b><small>из них — в первых 300 метрах</small></div>
+      <div><b>0</b><small>работающих сайтов у бренда</small></div>
+    </div>
+    <p style="margin-top:16px">Проблема не в выпечке. Проблема в том, что у бренда нет управляемого цифрового следа: сайт упал и домен занят чужим контентом, соцсеть недоступна, точки переезжают под другой вывеской. Модели советуют тех, у кого след есть — и даже не обязательно тех, кто рядом.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>Как это измерено</h2>
+    <p class="sub">Чтобы вы могли проверить и повторить.</p>
+    <p>Взял 10 реальных вопросов покупателя — от «где купить свежий хлеб» до «где заказать торт» и «рядом с метро Петроградская». Каждый задал дважды, разными формулировками и температурой. Всего 19 состоявшихся ответов: один запрос отвалился по лимиту бесплатного API.</p>
+    <p>Ответы не оценивались на глаз: поиск по нормализованному тексту, отдельно по «пуд хлеба», «пудхлеба», «коржов», «korjov» — с учётом ё и кавычек. Совпадений ноль.</p>
+    <div class="note">
+      <b>Честные ограничения.</b> Это один открытый доступ к одной модели (gpt-6-luna-classic через бесплатный шлюз). В платном аудите — 5 систем, включая Алису с Нейро, GigaChat и Perplexity, по 3 прогона на вопрос. Проходимость и загрузку локации я оценил по косвенным признакам: расстояние до метро, плотность конкурентов, режим работы. Прямых данных о пешеходном потоке у меня нет — их дают только платные гео-сервисы. Всё, что ниже помечено как оценка, — оценка.
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>Карта: кто стоит рядом</h2>
+    <p class="sub">Радиус 1,5 км вокруг Московского 76 — 93 объекта в данных OpenStreetMap. На карте крупно: 400 метров, дома и улицы по OSM.</p>
+    <div class="mapbox">
+      <img src="assets/map-pud.svg" alt="Карта: пекарня «Пуд хлеба» на Московском проспекте 76, соседние пекарни, кофейни и метро «Фрунзенская»" width="800" height="560" loading="lazy">
+    </div>
+    <div class="legend">
+      <span><i style="background:#22392A"></i>ваша точка</span>
+      <span><i style="background:#A84E36"></i>пекарня</span>
+      <span><i style="background:#C9A227"></i>кофейня / кафе</span>
+    </div>
+
+    <div class="bars" style="margin-top:22px">
+      <div class="barrow"><span>до 300 м</span><span class="track"><i style="width:100%"></i></span><span>10</span></div>
+      <div class="barrow"><span>300–600 м</span><span class="track"><i style="width:53%"></i></span><span>19</span></div>
+      <div class="barrow"><span>600–1000 м</span><span class="track"><i style="width:67%"></i></span><span>24</span></div>
+      <div class="barrow"><span>1000–1500 м</span><span class="track"><i style="width:92%"></i></span><span>39</span></div>
+    </div>
+    <p style="margin-top:14px">Десять заведений в радиусе трёх минут пешком — это не «рынок Петербурга», это конкретное пятно, где человек выбирает. В том же доме, в 23 метрах, стоит «Цех85». Через дорогу, в 53 метрах — кондитерская «Север-Метрополь» с 4,6 и 379 оценками.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">04</span>Кто забирает ваши ответы</h2>
+    <p class="sub">Упоминания в 19 состоявшихся ответах.</p>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Точка</th><th>Упоминаний</th><th>Что известно</th><th>Почему попадает</th></tr></thead>
+        <tbody><tr><td><b>Буше</b></td><td class="num">14 / 19</td><td>сеть, ~47 точек</td><td>называют чаще всех, хотя в радиусе 1,5 км точки нет</td></tr><tr><td><b>Цех 85</b></td><td class="num">9 / 19</td><td>4,4 · 58 оценок · 23 м, тот же дом</td><td>прямой сосед по дому, забирает локальные запросы</td></tr><tr><td><b>Булочные Ф. Вольчека</b></td><td class="num">8 / 19</td><td>сеть, ~160 точек</td><td>«самая известная сеть» — так модель и ответила</td></tr><tr><td><b>Хлебник</b></td><td class="num">4 / 19</td><td>сеть, ~400 точек · 4,6–4,9</td><td>228 м, вторая линия обороны</td></tr><tr><td><b>Север-Метрополь</b></td><td class="num">2 / 19</td><td>4,6 · 379 оценок · 53 м</td><td>кондитерская через дорогу, торты и «традиции»</td></tr><tr><td><b>Люди любят / Слой / Cake&Breakfast / Любимый край</b></td><td class="num">1 / 19</td><td>по одному упоминанию</td><td>точечные попадания в узкие запросы</td></tr></tbody>
+      </table>
+    </div>
+    <p style="margin-top:14px"><b>Главная неожиданность:</b> на первом месте «Буше» — 14 из 19 ответов. При этом в радиусе 1,5 км от вашей точки «Буше» нет вообще. Модель советует не ближайшую пекарню, а самую «известную по текстам». Это значит, что локальность в ответах почти не работает: выигрывает не тот, кто ближе, а тот, о ком больше связного текста в сети.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">05</span>Что модель отвечает на самом деле</h2>
+    <p class="sub">Дословные фрагменты, без пересказа.</p>
+    <div class="quote"><b>«Где купить свежий хлеб»</b><p>«Попробуйте «Цех 85» — у них много точек по Петербургу, и хлеб обычно привозят несколько раз в день. Если хочется именно ремесленный хлеб на закваске, загляните в «Буше» или «Вольчека»».</p></div>
+    <div class="quote"><b>«Рядом с метро Петроградская»</b><p>«Попробуйте «Буше» на Большом проспекте Петроградской стороны — от метро «Петроградская» несколько минут пешком».</p></div>
+    <div class="quote"><b>«Самая известная сеть пекарен»</b><p>«Наверное, самая известная сеть пекарен в Петербурге — «Булочные Ф. Вольчека». Их точки есть почти во всех районах города».</p></div>
+    <div class="quote"><b>«Где заказать торт»</b><p>«В Петербурге можно заказать торт, например, в «Север-Метрополь» — классические торты и оформление к празднику, Cake&amp;Breakfast — современные торты на заказ, или «Буше»».</p></div>
+    <p style="margin-top:8px">Ни в одном ответе нет ни вашего названия, ни адреса, ни слова «кондитерская», хотя торты на заказ у вас есть — и это ваша сильная позиция по отзывам.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">06</span>Экономика локации</h2>
+    <p class="sub">Что известно по факту и что из этого следует.</p>
+    <div class="grid2">
+      <div class="box"><span class="big">76 м</span><h3>до выхода из метро</h3><p>Это лучшее, что есть у точки: поток людей, которые уже вышли и идут домой или на работу.</p></div>
+      <div class="box"><span class="big">16</span><h3>посадочных мест</h3><p>Не кафе. Формат «взял и пошёл» — значит, выигрывает скорость и витрина, а не зал.</p></div>
+      <div class="box"><span class="big">230 ₽</span><h3>средний чек</h3><p>Эконом-сегмент. Бизнес-ланч от 249 ₽. Конкуренция здесь идёт ценой и скоростью, а не атмосферой.</p></div>
+      <div class="box"><span class="big">8–22</span><h3>режим работы</h3><p>14 часов. У «Цех85» в том же доме — тоже до 22:00. Часами вы не отличаетесь.</p></div>
+    </div>
+    <p style="margin-top:16px">Вывод по локации: это не место, где надо бороться за «уют». Здесь бороться надо за первые 30 секунд у витрины и за то, чтобы человек, выйдя из метро, вспомнил именно вас. А для этого вас должен кто-то назвать — и не только вывеска.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">07</span>Отзывы: что на самом деле хвалят и ругают</h2>
+    <p class="sub">757 оценок на Яндекс Картах, 4,4. Zoon — 3,3 по 44 оценкам. Разрыв показателен.</p>
+    <p>Хвалят стабильно одно и то же: выпечку, кофе, «уютно, просторно, много столиков». Это подтверждает, что продукт у точки есть — и это главный аргумент против «вам надо всё менять».</p>
+    <p>Ругают — и это важнее — сервис и цены. Дословно из свежих отзывов: «обслуживание никогда не было хорошим, в последние пару раз девушка сквозь зубы со мной разговаривала»; «цены в приложении существенно не соответствуют тому, что в кофейне: капучино L в приложении 190 р, в кофейне 269 р»; «кофе на вкус стал отвратительный».</p>
+    <div class="bars" style="margin-top:18px">
+      <div class="barrow"><span>Выпечка и еда</span><span class="track"><i style="width:83%"></i></span><span>+</span></div>
+      <div class="barrow"><span>Кофе и напитки</span><span class="track"><i style="width:75%"></i></span><span>+</span></div>
+      <div class="barrow"><span>Расположение</span><span class="track"><i style="width:93%"></i></span><span>+</span></div>
+      <div class="barrow"><span>Персонал</span><span class="track"><i class="gold" style="width:74%"></i></span><span>±</span></div>
+      <div class="barrow"><span>Цены / касса</span><span class="track"><i class="gold" style="width:30%"></i></span><span>−</span></div>
+    </div>
+    <p style="margin-top:14px;font-size:12.5px;color:var(--muted)">Доли — оценка по тематическим срезам Яндекс Карт и текстам отзывов, не точная статистика.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">08</span>Сезонность</h2>
+    <p class="sub">Климат — фактические средние за 2015–2025 (Open-Meteo). Индекс спроса — оценка по календарю и погоде.</p>
+    <div class="season">
+      <h4>Оценка пешего спроса у метро, индекс</h4>
+      <div class="snote">100 — средний уровень. Не замер проходимости, а модель на основе климата и городского календаря.</div>
+      <svg viewBox="0 0 520 190" role="img" aria-label="Сезонность спроса: пик в сентябре-октябре, минимум в июле">
+        <g stroke="#3E5847" stroke-width="1">
+          <line x1="40" y1="14" x2="40" y2="150"/><line x1="40" y1="150" x2="510" y2="150"/>
+        </g>
+        <g font-family="Manrope,sans-serif" font-size="8.5" fill="#8DA094">
+          <text x="8" y="153">70</text><text x="8" y="99">92</text><text x="4" y="43">121</text>
+        </g>
+        <path d="M46,150 L46,100.6 L88,93.0 L130,85.4 L172,81.6 L214,96.8 L256,123.4 L298,134.8 L340,127.2 L382,77.8 L424,74.0 L466,85.4 L508,93.0 L508,150 Z" fill="#CFE3CE" opacity=".14"/>
+        <polyline points="46,100.6 88,93.0 130,85.4 172,81.6 214,96.8 256,123.4 298,134.8 340,127.2 382,77.8 424,74.0 466,85.4 508,93.0" fill="none" stroke="#CFE3CE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="46" cy="100.6" r="2.4" fill="#BFE3A8"/><circle cx="88" cy="93.0" r="2.4" fill="#BFE3A8"/><circle cx="130" cy="85.4" r="2.4" fill="#BFE3A8"/><circle cx="172" cy="81.6" r="2.4" fill="#BFE3A8"/><circle cx="214" cy="96.8" r="2.4" fill="#BFE3A8"/><circle cx="256" cy="123.4" r="2.4" fill="#BFE3A8"/><circle cx="298" cy="134.8" r="2.4" fill="#BFE3A8"/><circle cx="340" cy="127.2" r="2.4" fill="#BFE3A8"/><circle cx="382" cy="77.8" r="2.4" fill="#BFE3A8"/><circle cx="424" cy="74.0" r="2.4" fill="#BFE3A8"/><circle cx="466" cy="85.4" r="2.4" fill="#BFE3A8"/><circle cx="508" cy="93.0" r="2.4" fill="#BFE3A8"/>
+        <text x="46" y="168" text-anchor="middle" font-family="Manrope,sans-serif" font-size="8.5" fill="#8DA094">янв</text><text x="88" y="168" text-anchor="middle" font-family="Manrope,sans-serif" font-size="8.5" fill="#8DA094">фев</text><text x="130" y="168" text-anchor="middle" font-family="Manrope,sans-serif" font-size="8.5" fill="#8DA094">мар</text><text x="172" y="168" text-anchor="middle" font-family="Manrope,sans-serif" font-size="8.5" fill="#8DA094">апр</text><text x="214" y="168" text-anchor="middle" font-family="Manrope,sans-serif" font-size="8.5" fill="#8DA094">май</text><text x="256" y="168" text-anchor="middle" font-family="Manrope,sans-serif" font-size="8.5" fill="#8DA094">июн</text><text x="298" y="168" text-anchor="middle" font-family="Manrope,sans-serif" font-size="8.5" fill="#8DA094">июл</text><text x="340" y="168" text-anchor="middle" font-family="Manrope,sans-serif" font-size="8.5" fill="#8DA094">авг</text><text x="382" y="168" text-anchor="middle" font-family="Manrope,sans-serif" font-size="8.5" fill="#8DA094">сен</text><text x="424" y="168" text-anchor="middle" font-family="Manrope,sans-serif" font-size="8.5" fill="#8DA094">окт</text><text x="466" y="168" text-anchor="middle" font-family="Manrope,sans-serif" font-size="8.5" fill="#8DA094">ноя</text><text x="508" y="168" text-anchor="middle" font-family="Manrope,sans-serif" font-size="8.5" fill="#8DA094">дек</text>
+        <text x="424" y="64.0" text-anchor="middle" font-family="Manrope,sans-serif" font-size="9" fill="#BFE3A8">октябрь, пик</text>
+        <text x="298" y="150.8" text-anchor="middle" font-family="Manrope,sans-serif" font-size="9" fill="#9DB4A0">июль, дно</text>
+      </svg>
+      <div class="season-foot"><span>сентябрь–декабрь и февраль–апрель — рабочий сезон</span><span>июль–август — отпуска и дачи</span></div>
+    </div>
+    <p style="margin-top:16px">Что это значит практически. Пик — сентябрь–октябрь: возвращаются студенты и офисные, начинается «школьный» утренний поток. Провал — июль–август: часть района уезжает, но приходит прогулочный и туристический спрос. Отсюда два конкретных вывода: <b>летняя терраса или хотя бы выносной стол с кофе</b> в июле–августе окупается, а <b>осенний найм и обучение персонала</b> лучше закрывать к концу августа, а не в сентябре, когда поток уже пошёл.</p>
+    <p>Зимой (январь, −5 °C в среднем, февраль, −4 °C) спрос держится не на прогулках, а на транзите: люди идут от метро и хотят горячее. В эти месяцы витрина «с собой» важнее зала.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">09</span>Почему вас не называют: причина не в моделях</h2>
+    <p class="sub">Три факта, которые я проверил вручную.</p>
+    <p><b>1. Сайт бренда мёртв, домен занят казино.</b> По адресу <span style="font-family:ui-monospace,monospace;font-size:13px">pudhleba.ru</span>, который до сих пор указан во всех справочниках, сейчас открывается страница «Монро Казино» с игровыми автоматами. Ещё в 2022 году там была нормальная пекарня с меню. К марту 2026 домен уже стоял парковкой. Второй адрес, pbread.ru, вообще не резолвится. То есть каждая модель, которая «проверяет» бренд по ссылке из 2ГИС, получает казино.</p>
+    <p><b>2. Сеть переехала под другую вывеску.</b> В ноябре 2023 «Пуд хлеба» купил франчайзи сети «Коржов», и точки в течение трёх месяцев должны были сменить название. По справочникам у бренда до сих пор числится от 4 до 10 адресов — то есть часть карточек живёт в прошлом. Модель, которая встречает в текстах «Пуд хлеба» и «Коржов» вперемешку и без дат, просто выбирает более понятный бренд.</p>
+    <p><b>3. Рынок консолидирован.</b> В Петербурге около 2 400 пекарен. «Хлебник» — больше 400 точек, «Булочные Ф. Вольчека» — около 160, «Цех85» — около 160, «Буше» — около 47. У каждой — карточки, подборки, пресса, обновляемые меню. Одиночной точке без цифрового следа в этот список не попасть не потому, что она плохая, а потому что её нечем описать.</p>
+    <div class="note"><b>Что это значит для продажи услуги.</b> Здесь виден честный предел GEO-аудита: если у бизнеса нет живого сайта, а бренд переименован, то никакая «оптимизация под нейросети» не сработает, пока не починен фундамент. В таком случае первым пунктом идёт не «продвижение в AI», а возврат домена и единая карточка. Это и есть настоящий аудит — сказать, что чинить сначала.</div>
+  </section>
+
+  <section>
+    <h2><span class="n">10</span>Приоритеты</h2>
+    <p class="sub">Порядок не по красоте, а по соотношению «эффект / затраты».</p>
+    <div class="prio">
+      <div class="pitem"><span class="pn">1</span><div><h3>Вернуть домен и поставить рабочую страницу</h3><p>Пока по ссылке из справочников открывается казино, любая работа над видимостью бессмысленна: вы кормите чужой сайт. Нужен домен (можно новый) и одна страница с адресом, меню, часами и фото.</p><span class="eff">эффект: критический · 1–3 дня</span></div></div>
+      <div class="pitem"><span class="pn">2</span><div><h3>Свести карточки в один бренд</h3><p>Определиться: «Пуд хлеба» или «Коржов» — и одинаково назвать точку в Яндекс Картах, 2ГИС, Zoon. Сейчас справочники противоречат друг другу, и модель не понимает, что это одно место.</p><span class="eff">эффект: высокий · 1 неделя</span></div></div>
+      <div class="pitem"><span class="pn">3</span><div><h3>Добавить в карточку то, что ищут модели</h3><p>«76 м от метро», «торты на заказ», «бизнес-ланч», «16 мест», «с 8:00». Именно этими словами конкуренты выигрывают ответы. Сейчас у вас в карточке адрес и телефон.</p><span class="eff">эффект: высокий · 1–2 недели</span></div></div>
+      <div class="pitem"><span class="pn">4</span><div><h3>Починить разрыв цен между приложением и кассой</h3><p>Это единственная претензия в отзывах, которая бьёт по деньгам напрямую. Расхождение 190 против 269 ₽ за капучино L — это не «мнение», это потерянный чек и повод для негатива.</p><span class="eff">эффект: средний · сразу</span></div></div>
+      <div class="pitem"><span class="pn">5</span><div><h3>Попасть в 2–3 городские подборки «пекарни у метро»</h3><p>Их цитируют модели. Это не реклама, а упоминание в списке, который нейросеть пересказывает. Начинать стоит с подборок по Московскому району.</p><span class="eff">эффект: средний · 3–6 недель</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">11</span>Что осталось за кадром</h2>
+    <p class="sub">Чтобы не создавать ложного ощущения полноты.</p>
+    <p>Я не измерял Алису, GigaChat и Perplexity — только одну модель. Не считал реальную проходимость: для этого нужны платные геоданные. Не проверял финансовое состояние юрлица за 2026 год. Не обзванивал точку и не подтверждал, что все четыре адреса работают под старым брендом — справочники расходятся, и это само по себе часть проблемы.</p>
+    <p>Всё остальное — факты, которые можно перепроверить: 19 ответов модели, 93 объекта из OpenStreetMap, рейтинги и тексты отзывов с Яндекса и Zoon, климатические средние из Open-Meteo, история домена в Wayback Machine.</p>
+    <div class="note" style="margin-top:20px"><b>Ответ на главный вопрос.</b> Это не «воздух»: замер настоящий, его можно повторить, и он показывает измеримую вещь — 0 из 19. Но честный аудит — это не только цифра. Половина ценности здесь в том, что я нашёл причину: мёртвый домен и раздвоенный бренд. Без этого «оптимизация под AI» была бы продажей воздуха.</div>
+  </section>
+
+  <footer>
+    <div><b>GEO-аудит</b> · Дмитрий Старовойтов · Москва · +7 931 392-43-18</div>
+    <div style="margin-top:6px">Замер: 6 декабря 2026, gpt-6-luna-classic, 19 ответов. Источники: OpenStreetMap/Overpass, Яндекс Карты, Zoon, 2ГИС, Open-Meteo, Wayback Machine, «Коммерсантъ», Retail.ru, INFOLine.</div>
+  </footer>
+</div>
+</body>
+</html>
