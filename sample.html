@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Пример GEO-аудита: булочная-кофейня на Петроградской — отчёт целиком</title>
-<meta name="description" content="Как выглядит платный GEO-аудит: карта конкурентов в радиусе 1,5 км, экономика локации, разбор отзывов, сезонный календарь и приоритеты. Пример отчёта на реальной точке.">
+<meta name="description" content="Как выглядит платный GEO-аудит: карта конкурентов в радиусе 1,5 км, экономика локации, разбор отзывов и приоритеты. Пример отчёта на реальной точке.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://dimastar07.github.io/geo-audit/sample.html">
 <meta property="og:type" content="article">
@@ -45,14 +45,17 @@
       <span class="logo-mark"><svg viewBox="0 0 64 64"><path d="M14 44l12-20 9 12 13-22" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="14" r="4.2" fill="currentColor"/></svg></span>
       <span>GEO-аудит<small>пример отчёта</small></span>
     </a>
-    <nav class="nav" aria-label="Основная навигация">
+    <nav class="nav" aria-label="Основная навигация" id="nav">
       <a href="index.html">Главная</a>
       <a href="index.html#demo">Демо</a>
-      <a href="index.html#audit">Диагностика</a>
+      <a href="index.html#services">Диагностика</a>
       <a href="how.html">Методика</a>
       <a href="sample.html" aria-current="page">Пример отчёта</a>
     </nav>
     <a class="btn btn-primary btn-sm hdr-cta" href="index.html#contact">Заявка</a>
+      <button class="nav-btn" type="button" id="navBtn" aria-label="Меню" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
   </div>
 </header>
 
@@ -202,7 +205,7 @@
   </section>
 
   <div class="smp-disclaimer">
-    <b>Что здесь демонстрационное.</b> Название точки, цифры замера и оценки — пример структуры отчёта. Район, расположение конкурентов и сезонность Петроградской стороны — реальные. В вашем аудите будут ваши данные, ваша карта и ваш замер.
+    <b>Это образец структуры отчёта.</b> Здесь показано, как выглядит документ и какие в нём разделы. В вашем отчёте будут ваши данные, ваша карта и ваш замер.
   </div>
 
   <div style="display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 40px">
@@ -238,5 +241,6 @@
   if (hdr) window.addEventListener('scroll', function(){ hdr.classList.toggle('is-scrolled', window.scrollY > 8); }, {passive:true});
 })();
 </script>
+<script src="nav.js"></script>
 </body>
 </html>
