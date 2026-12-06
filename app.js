@@ -428,24 +428,177 @@
 
   /* ---------- Scroll spy ---------- */
   function initSpy() {
-    var links = $$(".rail a, .mchips a").filter(function (a) { return a.getAttribute("href").charAt(0) === "#"; });
-    var map = {};
-    links.forEach(function (a) {
-      var id = a.getAttribute("href").slice(1);
-      if (!map[id]) map[id] = [];
-      map[id].push(a);
+    var links = $$(".nav a").filter(function (a) { return (a.getAttribute("href") || "").charAt(0) === "#"; });
+    if (!links.length) return;
+    var items = links.map(function (a) {
+      return { a: a, el: document.getElementById(a.getAttribute("href").slice(1)) };
+    }).filter(function (x) { return x.el; });
+    if (!items.length) return;
+
+    var last = null;
+    function update() {
+      var line = window.innerHeight * 0.35;
+      var best = items[0];
+      items.forEach(function (x) {
+        if (x.el.getBoundingClientRect().top <= line) best = x;
+      });
+      /* у самого низа — последний пункт */
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+        best = items[items.length - 1];
+      }
+      if (best === last) return;
+      last = best;
+      items.forEach(function (x) {
+        if (x === best) x.a.setAttribute("aria-current", "page");
+        else x.a.removeAttribute("aria-current");
+      });
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+
+  /* ---------- Живые детали: свет за мышью и счётчики ---------- */
+  function initHeroMotion() {
+    var hero = $(".hero");
+    if (!hero || REDUCED) return;
+
+    var spot = $(".hero-spot", hero);
+    var scan = $(".scan", hero);
+    var raf = 0;
+    var tx = 0, ty = 0;
+
+    function paint() {
+      raf = 0;
+      if (spot) {
+        spot.style.setProperty("--mx", tx * 100 + "%");
+        spot.style.setProperty("--my", ty * 100 + "%");
+        spot.style.opacity = "1";
+      }
+      if (scan) {
+        /* наклон не больше 4 градусов — иначе выглядит как игрушка */
+        var rx = (0.5 - ty) * 7;
+        var ry = (tx - 0.5) * 9;
+        scan.style.transform = "perspective(1000px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
+      }
+    }
+
+    hero.addEventListener("pointermove", function (e) {
+      var b = hero.getBoundingClientRect();
+      tx = Math.min(1, Math.max(0, (e.clientX - b.left) / b.width));
+      ty = Math.min(1, Math.max(0, (e.clientY - b.top) / b.height));
+      if (!raf) raf = requestAnimationFrame(paint);
+    }, { passive: true });
+
+    hero.addEventListener("pointerleave", function () {
+      if (spot) spot.style.opacity = "0";
+      if (scan) scan.style.transform = "";
     });
-    var targets = Object.keys(map).map(function (id) { return document.getElementById(id); }).filter(Boolean);
-    if (!targets.length || !("IntersectionObserver" in window)) return;
-    var visible = {};
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { visible[en.target.id] = en.isIntersecting ? en.intersectionRatio : 0; });
-      var bestId = null, best = 0;
-      Object.keys(visible).forEach(function (id) { if (visible[id] > best) { best = visible[id]; bestId = id; } });
-      if (!bestId) return;
-      links.forEach(function (a) { a.setAttribute("aria-current", a.getAttribute("href") === "#" + bestId ? "true" : "false"); });
-    }, { rootMargin: "-35% 0px -55% 0px", threshold: [0, .01, .25, .5, 1] });
-    targets.forEach(function (t) { io.observe(t); });
+
+    /* такой же свет внутри карточек и тарифов */
+    var glow = $$(".card, .pkg, .fix");
+    glow.forEach(function (el) {
+      el.addEventListener("pointermove", function (e) {
+        var b = el.getBoundingClientRect();
+        el.style.setProperty("--mx", ((e.clientX - b.left) / b.width) * 100 + "%");
+        el.style.setProperty("--my", ((e.clientY - b.top) / b.height) * 100 + "%");
+      }, { passive: true });
+    });
+  }
+
+  function animNums(host, selector) {
+    if (!host || REDUCED || !("IntersectionObserver" in window)) return;
+    var targets = $$(selector, host).map(function (el) {
+      var raw = el.textContent.trim();
+      var m = raw.match(/^(\d+)(.*)$/);
+      if (!m) return null;
+      /* «0 / 19» — это дробь, её не считаем */
+      if (m[2].indexOf("/") > -1) return null;
+      return { el: el, to: parseInt(m[1], 10), tail: m[2] };
+    }).filter(Boolean);
+    if (!targets.length) return;
+
+    var io = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) return;
+      io.disconnect();
+      targets.forEach(function (t) {
+        t.el.textContent = "0" + t.tail;
+        var t0 = performance.now();
+        var dur = 900;
+        (function step(now) {
+          var p = Math.min(1, (now - t0) / dur);
+          var eased = 1 - Math.pow(1 - p, 3);
+          t.el.textContent = Math.round(t.to * eased) + t.tail;
+          if (p < 1) requestAnimationFrame(step);
+        })(t0);
+      });
+    }, { threshold: .4 });
+    io.observe(host);
+  }
+
+  function initCounters() {
+    animNums($(".hero-stats"), ".hero-stat b");
+    animNums($(".case-kpi"), "div b");
+  }
+
+  function initScanRotator() {
+    var host = $(".scan-body");
+    if (!host || REDUCED) return;
+
+    var q = $("#scanQ"), n1 = $("#scanN1"), n2 = $("#scanN2"), n3 = $("#scanN3"), you = $("#scanYou");
+    if (!q || !n1 || !n2) return;
+
+    var slides = [
+      { q: "посоветуй пекарню у метро — хочу свежий хлеб", n: ["Сеть №1", "Сеть №2", "Сеть №3"], you: "ответов с упоминанием вас" },
+      { q: "к какому стоматологу пойти в Химках, чтобы не переплатить", n: ["Клиника А", "Клиника Б", "Клиника В"], you: "ответов с упоминанием вас" },
+      { q: "где подстричься рядом с Чистыми прудами", n: ["Барбершоп А", "Барбершоп Б", "Барбершоп В"], you: "ответов с упоминанием вас" },
+      { q: "посоветуй автосервис в Люблино, нужен недорогой", n: ["Сервис А", "Сервис Б", "Сервис В"], you: "ответов с упоминанием вас" }
+    ];
+
+    var i = 1;
+    var timer = null;
+
+    function show() {
+      var s = slides[i];
+      host.classList.add("swap");
+      setTimeout(function () {
+        q.textContent = s.q;
+        n1.textContent = s.n[0];
+        n2.textContent = s.n[1];
+        n3.textContent = s.n[2];
+        if (you) you.textContent = s.you;
+        host.classList.remove("swap");
+        /* полоски перезапускают анимацию */
+        $$(".scan-bar i", host).forEach(function (bar) {
+          bar.style.animation = "none";
+          void bar.offsetWidth;
+          bar.style.animation = "";
+        });
+      }, 450);
+      i = (i + 1) % slides.length;
+    }
+
+    function start() {
+      if (timer) return;
+      timer = setInterval(show, 4600);
+    }
+    function stop() {
+      clearInterval(timer);
+      timer = null;
+    }
+
+    /* не гоняем анимацию, когда вкладка не видна */
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stop();
+      else start();
+    });
+
+    var scan = $(".scan");
+    if (scan) {
+      scan.addEventListener("pointerenter", stop);
+      scan.addEventListener("pointerleave", start);
+    }
+    start();
   }
 
   /* ---------- Шапка при скролле + появление секций ---------- */
@@ -455,6 +608,9 @@
       var onScroll = function () {
         if (window.scrollY > 8) hdr.classList.add("is-scrolled");
         else hdr.classList.remove("is-scrolled");
+        var h = document.documentElement.scrollHeight - window.innerHeight;
+        var p = h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0;
+        hdr.style.setProperty("--read", p.toFixed(2) + "%");
       };
       window.addEventListener("scroll", onScroll, { passive: true });
       onScroll();
@@ -480,8 +636,39 @@
     }, 1800);
   }
 
+  /* ---------- Мобильное меню ---------- */
+  function initNav() {
+    var btn = $("#navBtn");
+    var nav = $("#nav");
+    if (!btn || !nav) return;
+
+    function close() {
+      nav.classList.remove("open");
+      btn.setAttribute("aria-expanded", "false");
+    }
+
+    btn.addEventListener("click", function () {
+      var open = nav.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
+    nav.addEventListener("click", function (e) {
+      if (e.target.closest("a")) close();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") close();
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 940) close();
+    });
+  }
+
   /* ---------- init ---------- */
   function init() {
+    initHeroMotion();
+    initCounters();
+    initScanRotator();
+    initNav();
     initChrome();
     initSpy();
     getJSON("data/faq.json").then(function (faq) {
