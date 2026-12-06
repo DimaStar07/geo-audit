@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GEO-аудит: кого нейросеть советует вместо вас | проверка за 3 дня</title>
-<meta name="description" content="Проверяем, называет ли ChatGPT, Алиса и другие нейросети ваш бизнес. Замер по реальным запросам, карта конкурентов, экономика локации и план действий. Диагностика от 5 000 ₽.">
+<meta name="description" content="Проверяем, называет ли ChatGPT, Алиса и другие нейросети ваш бизнес. Замер по реальным запросам, карта конкурентов, план действий. От 5 000 ₽.">
 <meta name="theme-color" content="#0B1D32">
 <link rel="canonical" href="https://dimastar07.github.io/geo-audit/">
 <meta property="og:type" content="website">
@@ -45,13 +45,7 @@
   ]
 }
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": []
-}
-</script>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -91,7 +85,7 @@
       <span class="logo-mark"><svg viewBox="0 0 64 64"><use href="#i-mark"/></svg></span>
       <span>GEO-аудит<small>нейросети о бизнесе</small></span>
     </a>
-    <nav class="nav" aria-label="Основная навигация">
+    <nav class="nav" aria-label="Основная навигация" id="nav">
       <a href="#services">Услуги</a>
       <a href="#demo">Живой замер</a>
       <a href="#method">Методика</a>
@@ -101,15 +95,20 @@
       <a href="#faq">Вопросы</a>
     </nav>
     <a class="btn btn-primary btn-sm hdr-cta" href="#contact">Бесплатная проверка</a>
+    <button class="nav-btn" type="button" id="navBtn" aria-label="Меню" aria-expanded="false" aria-controls="nav">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </header>
 
 <main id="main">
 
 <section class="hero no-line" id="top">
+  <div class="hero-spot" aria-hidden="true"></div>
+  <div class="hero-grid-lines" aria-hidden="true"></div>
   <div class="hero-grid">
     <div>
-      <div class="hero-kicker"><i></i>замер ниши · декабрь 2026 · живой</div>
+      <div class="hero-kicker"><i></i>замер ниши · декабрь 2026</div>
       <h1>Ваших клиентов уже консультирует нейросеть.<br><span class="hl">Кого она рекомендует?</span></h1>
       <p class="hero-lead">Проверяем, называет ли ChatGPT, Алиса, GigaChat и Perplexity ваш бизнес, когда человек описывает свою задачу. Показываем <b>кого называют вместо вас</b> — и что с этим делать.</p>
       <div class="hero-actions">
@@ -130,12 +129,12 @@
         <span class="scan-live"><i></i>пример</span>
       </div>
       <div class="scan-body">
-        <div class="scan-q"><b>Клиент:</b> посоветуй пекарню у метро — хочу свежий хлеб</div>
-        <div class="scan-row"><span class="nm">Сеть №1</span><span class="scan-bar"><i style="width:78%;animation-delay:.1s"></i></span><span class="scan-pct">78%</span></div>
-        <div class="scan-row"><span class="nm">Сеть №2</span><span class="scan-bar"><i style="width:54%;animation-delay:.25s"></i></span><span class="scan-pct">54%</span></div>
-        <div class="scan-row"><span class="nm">Сеть №3</span><span class="scan-bar"><i style="width:41%;animation-delay:.4s"></i></span><span class="scan-pct">41%</span></div>
+        <div class="scan-q"><b>Клиент:</b> <span id="scanQ">посоветуй пекарню у метро — хочу свежий хлеб</span></div>
+        <div class="scan-row"><span class="nm" id="scanN1">Сеть №1</span><span class="scan-bar"><i style="width:78%;animation-delay:.1s"></i></span><span class="scan-pct">78%</span></div>
+        <div class="scan-row"><span class="nm" id="scanN2">Сеть №2</span><span class="scan-bar"><i style="width:54%;animation-delay:.25s"></i></span><span class="scan-pct">54%</span></div>
+        <div class="scan-row"><span class="nm" id="scanN3">Сеть №3</span><span class="scan-bar"><i style="width:41%;animation-delay:.4s"></i></span><span class="scan-pct">41%</span></div>
         <div class="scan-row"><span class="nm">Ваш бренд</span><span class="scan-bar"><i class="dim" style="width:2%;animation-delay:.55s"></i></span><span class="scan-pct dim">—</span></div>
-        <div class="scan-you"><span>ответов с упоминанием вас</span><b>нет</b></div>
+        <div class="scan-you"><span id="scanYou">ответов с упоминанием вас</span><b>нет</b></div>
       </div>
     </div>
   </div>
