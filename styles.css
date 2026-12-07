@@ -81,7 +81,7 @@ h3{font-size:16px;letter-spacing:-.015em;line-height:1.3}
 .hdr.is-scrolled{border-bottom-color:var(--line);box-shadow:0 1px 0 rgba(11,29,50,.04)}
 .hdr-in{max-width:var(--wrap);margin:0 auto;padding:0 28px;height:66px;display:flex;align-items:center;gap:26px}
 /* полоса прочитанного под шапкой */
-.hdr::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:var(--read,0%);background:linear-gradient(90deg,var(--accent-2),var(--accent));transition:width .1s linear;opacity:0}
+.hdr::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:var(--read,0%);background:linear-gradient(90deg,#D95C00,#EA6600);transition:width .1s linear;opacity:0}
 .hdr.is-scrolled::after{opacity:1}
 
 /* ── ТАЙМКОДЫ НА ПОЛОСЕ ──────────────────────────────── */
@@ -89,14 +89,14 @@ h3{font-size:16px;letter-spacing:-.015em;line-height:1.3}
 .hdr.is-scrolled .timeline{opacity:1}
 /* подложки нет: под точками видна оранжевая полоса прогресса */
 .timeline-track{position:absolute;inset:0;background:transparent}
-.tl-mark{position:absolute;top:50%;transform:translate(-50%,-50%);width:14px;height:14px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;z-index:4}
-.tl-mark::before{content:"";width:5px;height:5px;border-radius:50%;background:#AEBAC9;box-shadow:0 0 0 1.5px var(--paper);transition:background .18s,transform .18s,box-shadow .18s}
-.tl-mark:hover::before,.tl-mark:focus-visible::before{background:var(--accent);transform:scale(1.5)}
-.tl-mark.is-on::before{background:var(--accent);transform:scale(1.35)}
+.tl-mark{position:absolute;top:50%;transform:translate(-50%,-50%);width:22px;height:22px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;z-index:4}
+.tl-mark::before{content:"";width:6px;height:6px;border-radius:50%;background:#7C8DA3;box-shadow:0 0 0 1.5px var(--paper);transition:background .18s,transform .18s,box-shadow .18s}
+.tl-mark:hover::before,.tl-mark:focus-visible::before{background:var(--accent);transform:scale(1.45)}
+.tl-mark.is-on::before{background:var(--accent);transform:scale(1.3);box-shadow:0 0 0 1.5px var(--paper),0 0 0 3px rgba(255,122,26,.22)}
 .tl-mark:focus{outline:none}
 .tl-mark:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:50%}
 /* подпись при наведении */
-.tl-mark::after{content:attr(data-label);position:absolute;top:14px;left:50%;transform:translateX(-50%) translateY(-4px);white-space:nowrap;
+.tl-mark::after{content:attr(data-label);position:absolute;top:17px;left:50%;transform:translateX(-50%) translateY(-4px);white-space:nowrap;
   font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:-.01em;color:#fff;background:var(--navy);
   padding:5px 9px;border-radius:6px;pointer-events:none;opacity:0;transition:opacity .16s,transform .16s;
   box-shadow:0 4px 14px -4px rgba(11,29,50,.5)}
