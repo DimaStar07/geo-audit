@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:#fff}
+  .ava{
+    width:512px;height:512px;position:relative;overflow:hidden;
+    background:radial-gradient(120% 120% at 78% 6%, #1B3A5C 0%, #0B1D32 46%, #071422 100%);
+    display:grid;place-items:center;
+    font-family:"Manrope","Segoe UI",sans-serif;
+  }
+  .glow{position:absolute;width:620px;height:620px;left:-140px;top:-260px;border-radius:50%;
+    background:radial-gradient(closest-side, rgba(255,122,26,.30), transparent 72%)}
+  svg{position:relative;width:300px;height:300px;overflow:visible}
+  .ring{position:absolute;width:430px;height:430px;border-radius:50%;border:2px solid rgba(255,122,26,.16)}
+</style>
+</head>
+<body>
+<div class="ava" id="ava">
+  <div class="glow"></div>
+  <div class="ring"></div>
+  <svg viewBox="0 0 200 200" aria-label="GEO-аудит">
+    <!-- три столбика-роста -->
+    <rect x="26"  y="128" width="30" height="46" rx="14" fill="#2C5A8A"/>
+    <rect x="74"  y="96"  width="30" height="78" rx="14" fill="#4C8DC4"/>
+    <rect x="122" y="58"  width="30" height="116" rx="14" fill="url(#g)"/>
+    <!-- восходящая линия -->
+    <path d="M30 112 L88 82 L136 44" fill="none" stroke="#FF7A1A" stroke-width="13"
+          stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- узел -->
+    <circle cx="150" cy="36" r="17" fill="#FF7A1A"/>
+    <circle cx="150" cy="36" r="7" fill="#0B1D32"/>
+    <defs>
+      <linearGradient id="g" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0" stop-color="#FF7A1A"/><stop offset="1" stop-color="#FFB066"/>
+      </linearGradient>
+    </defs>
+  </svg>
+</div>
+</body>
+</html>
