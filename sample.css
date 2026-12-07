@@ -15,7 +15,7 @@
 .smp-sec{padding:38px 0 4px;border-top:1px solid var(--line);margin-top:38px}
 .smp-sec:first-of-type{border-top:0}
 .smp-sec h2{font-size:clamp(21px,2.8vw,27px);font-weight:800;letter-spacing:-.03em;margin-bottom:10px}
-.smp-sec h2 .n{color:#B5AD97;font-weight:700;margin-right:10px;font-variant-numeric:tabular-nums}
+.smp-sec h2 .n{color:#7A7360;font-weight:700;margin-right:10px;font-variant-numeric:tabular-nums}
 .smp-p{font-size:14.5px;line-height:1.65;color:#454235;margin:0 0 14px}
 
 /* резюме-цифры */
