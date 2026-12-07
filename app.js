@@ -4,9 +4,7 @@
 
   var DATA = { faq: null };
   var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var TG = "dimastarovoitov";
-  var MAIL = "starovojtovdmitrij@outlook.com";
-  var PHONE = "+7 931 392-43-18";
+  var TG = "BestGeoAudit_bot";
 
   var VERDICT_LABEL = { brand: "назвали вас", competitor: "назвали конкурента", none: "никого конкретно" };
   var VERDICT_SYM = { brand: "✓", competitor: "↗", none: "—" };
@@ -364,8 +362,7 @@
       "Заявка на GEO-аудит",
       "Компания: " + v.company,
       "Ниша: " + v.niche,
-      "Город / район: " + v.city,
-      "Контакт: " + v.contact
+      "Город / район: " + v.city
     ];
     if (v.comment) lines.push("Комментарий: " + v.comment);
     lines.push("", "Отправлено с dimastar07.github.io/geo-audit");
@@ -401,7 +398,6 @@
         company: $("#lCompany").value.trim(),
         niche: $("#lNiche").value.trim(),
         city: $("#lCity").value.trim(),
-        contact: $("#lContact").value.trim(),
         comment: $("#lComment").value.trim()
       };
       var status = $("#formStatus");
@@ -409,19 +405,18 @@
       if (!v.company) { $("#lCompany").focus(); status.className = "form-status on warn"; status.textContent = "Нужно название компании — иначе непонятно, кого проверять."; return; }
       if (!v.niche) { $("#lNiche").focus(); status.className = "form-status on warn"; status.textContent = "Впишите нишу: стоматология, автосервис, барбершоп…"; return; }
       if (!v.city) { $("#lCity").focus(); status.className = "form-status on warn"; status.textContent = "Впишите город или район."; return; }
-      if (!v.contact) { $("#lContact").focus(); status.className = "form-status on warn"; status.textContent = "Нужен контакт: @username, телефон или почта."; return; }
 
       var text = leadText(v);
       copyText(text).then(function (copied) {
         status.className = "form-status on ok";
         status.innerHTML = copied
-          ? "Текст заявки скопирован. Открываю Telegram — вставьте его в чат и отправьте."
-          : "Открываю Telegram. Скопируйте текст ниже и отправьте в чат.";
+          ? "Текст заявки скопирован. Открываю Telegram — вставьте его в чат бота и отправьте."
+          : "Открываю Telegram. Скопируйте текст ниже и отправьте в чат бота.";
         if (!copied) {
           status.innerHTML += '<br><textarea readonly style="margin-top:8px;width:100%;min-height:96px">' + esc(text) + "</textarea>";
         }
         window.open("https://t.me/" + TG, "_blank", "noopener");
-        toast("Заявка собрана — вставьте текст в Telegram");
+        toast("Заявка собрана — вставьте текст в чат бота");
       });
     });
   }
