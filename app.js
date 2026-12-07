@@ -631,6 +631,84 @@
     }, 1800);
   }
 
+  /* ---------- Таймкоды на полосе прогресса ---------- */
+  function initTimeline() {
+    var host = $("#timeline");
+    if (!host) return;
+
+    /* разделы сайта и подписи на метках */
+    var marks = [
+      { id: "services", label: "Услуги" },
+      { id: "demo", label: "Живой замер" },
+      { id: "why", label: "Почему не называют" },
+      { id: "method", label: "Методика" },
+      { id: "case", label: "Пример" },
+      { id: "fixes", label: "Что делать" },
+      { id: "before-after", label: "До и после" },
+      { id: "alternatives", label: "Альтернативы" },
+      { id: "contact", label: "Контакты" },
+      { id: "faq", label: "Вопросы" }
+    ].map(function (m) {
+      m.el = document.getElementById(m.id);
+      return m;
+    }).filter(function (m) { return m.el; });
+
+    if (!marks.length) return;
+
+    var btns = marks.map(function (m) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "tl-mark";
+      b.setAttribute("data-label", m.label);
+      b.setAttribute("aria-label", "Перейти к разделу: " + m.label);
+      b.setAttribute("title", m.label);
+      b.addEventListener("click", function () {
+        var y = m.el.getBoundingClientRect().top + window.scrollY - 66;
+        window.scrollTo({ top: Math.max(0, y), behavior: REDUCED ? "auto" : "smooth" });
+      });
+      host.appendChild(b);
+      return b;
+    });
+
+    /* позиции меток: доля высоты документа */
+    var total = 0;
+    function layout() {
+      total = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      marks.forEach(function (m, i) {
+        var y = m.el.getBoundingClientRect().top + window.scrollY - 66;
+        var p = Math.min(100, Math.max(0, (y / total) * 100));
+        btns[i].style.left = p + "%";
+        if (p < 5) btns[i].setAttribute("data-edge", "l");
+        else if (p > 95) btns[i].setAttribute("data-edge", "r");
+        else btns[i].removeAttribute("data-edge");
+      });
+    }
+    layout();
+    window.addEventListener("resize", layout);
+    window.addEventListener("load", layout);
+
+    /* подсветка текущего раздела */
+    var last = -1;
+    function spy() {
+      var line = window.innerHeight * 0.35;
+      var cur = 0;
+      marks.forEach(function (m, i) {
+        if (m.el.getBoundingClientRect().top <= line) cur = i;
+      });
+      if (cur !== last) {
+        last = cur;
+        btns.forEach(function (b, i) {
+          if (i === cur) b.classList.add("is-on"); else b.classList.remove("is-on");
+        });
+      }
+    }
+    window.addEventListener("scroll", spy, { passive: true });
+    spy();
+    /* после подгрузки контента (FAQ из JSON) высота меняется */
+    setTimeout(layout, 1200);
+    setTimeout(spy, 1300);
+  }
+
   /* ---------- Мобильное меню ---------- */
   function initNav() {
     var btn = $("#navBtn");
@@ -664,6 +742,7 @@
     initCounters();
     initScanRotator();
     initNav();
+    initTimeline();
     initChrome();
     initSpy();
     getJSON("data/faq.json").then(function (faq) {
