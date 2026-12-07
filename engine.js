@@ -399,8 +399,10 @@
       return once().catch(function (err) {
         var isLimit = err.status === 402 || err.status === 429;
         var isServer = err.status >= 500;
-        if ((isLimit || isServer) && attempt < 3) {
-          var ms = isLimit ? (err.retryMs || 20000) : 4000;
+        /* Две попытки, а не три: посетитель демо не будет ждать полторы минуты.
+           Пауза тоже ограничена — иначе суммарное ожидание уходит за минуту. */
+        if ((isLimit || isServer) && attempt < 2) {
+          var ms = isLimit ? Math.min(err.retryMs || 12000, 12000) : 3000;
           var sec = Math.ceil(ms / 1000);
           if (opts.onRetry) opts.onRetry(sec, attempt);
           status("Бесплатный API ограничивает частоту: ждём " + sec + " с и повторяю.");
