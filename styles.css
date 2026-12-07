@@ -194,6 +194,8 @@ section.dark .sec-sub{color:rgba(255,255,255,.6)}
 .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
 .grid-why{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+#alternatives .grid3 .card{display:flex;flex-direction:column}
+#alternatives .grid3 .card .src{margin-top:auto}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 
 /* карточки */
