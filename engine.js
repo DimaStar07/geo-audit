@@ -179,15 +179,20 @@
   }
 
   function callModel(payload, onNote) {
+    /* без таймаута зависший запрос держал кнопку «Спрашиваю…» бесконечно */
+    var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 45000) : null;
     return fetch(ENDPOINT, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(payload),
+      signal: ctrl ? ctrl.signal : undefined
     }).then(function (r) {
       return r.text().then(function (txt) {
         return { ok: r.ok, status: r.status, txt: txt };
       });
     }).then(function (res) {
+      if (timer) clearTimeout(timer);
       if (res.ok) {
         var j;
         try { j = JSON.parse(res.txt); } catch (e) { throw new Error("Модель вернула не JSON"); }
@@ -207,6 +212,15 @@
       err.status = res.status;
       err.body = res.txt;
       err.retryMs = waitFrom(res.txt);
+      throw err;
+    }).catch(function (err) {
+      if (timer) clearTimeout(timer);
+      /* прерванный по таймауту запрос приходит как AbortError без статуса */
+      if (err && err.name === "AbortError") {
+        var t = new Error("Модель не ответила за 45 секунд");
+        t.status = 504;
+        throw t;
+      }
       throw err;
     });
   }
@@ -237,7 +251,10 @@
       model: "openai",
       referrer: REFERRER,
       temperature: 0.9,
-      max_tokens: 1500,
+      /* 1500 не хватало: модель начинала отвечать и обрывалась на середине JSON,
+         из-за чего демо показывало вечную «Отправляю запрос в модель…».
+         3000 — с запасом на 5 запросов × 5 ответов. */
+      max_tokens: 3000,
       response_format: { type: "json_object" },
       messages: [
         { role: "system", content: sys },
