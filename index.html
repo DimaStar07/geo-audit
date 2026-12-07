@@ -32,11 +32,16 @@
   "description": "Замер по реальным запросам ниши, карта конкурентов в радиусе, экономика локации, разбор отзывов и сезонности, план действий. Отчёт PDF на 10–14 страниц.",
   "areaServed": {"@type": "Country", "name": "Россия"},
   "provider": {
-    "@type": "Person",
-    "name": "Дмитрий Старовойтов",
-    "email": "starovojtovdmitrij@outlook.com",
-    "telephone": "+7-931-392-43-18",
-    "url": "https://dimastar07.github.io/geo-audit/"
+    "@type": "Organization",
+    "name": "GEO-аудит",
+    "url": "https://dimastar07.github.io/geo-audit/",
+    "sameAs": ["https://t.me/BestGeoAudit_bot"],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "customer support",
+      "url": "https://t.me/BestGeoAudit_bot",
+      "availableLanguage": "Russian"
+    }
   },
   "offers": [
     {"@type": "Offer", "name": "Диагностика", "price": "5000", "priceCurrency": "RUB", "description": "Замер в 5 системах, карта конкурентов, экономика локации, отзывы, сезонность, приоритеты. PDF на 10–14 страниц. 3 рабочих дня."},
@@ -53,7 +58,7 @@
   "name": "GEO-аудит",
   "url": "https://dimastar07.github.io/geo-audit/",
   "inLanguage": "ru-RU",
-  "author": {"@type": "Person", "name": "Дмитрий Старовойтов"}
+  "author": {"@type": "Organization", "name": "GEO-аудит"}
 }
 </script>
 </head>
@@ -311,7 +316,7 @@
           <p id="nfText">Модель не ответила. Попробуйте через минуту — бесплатный доступ ограничен по частоте.</p>
           <div class="nf-actions">
             <button class="btn btn-primary btn-sm" type="button" id="nfRetry">Попробовать снова</button>
-            <a class="btn btn-ghost btn-sm" href="https://t.me/dimastarovoitov" target="_blank" rel="noopener">Написать в Telegram</a>
+            <a class="btn btn-ghost btn-sm" href="https://t.me/BestGeoAudit_bot" target="_blank" rel="noopener">Написать в Telegram</a>
           </div>
         </div>
       </div>
@@ -526,42 +531,34 @@
     <div class="contact reveal">
       <form class="cform" id="leadForm" novalidate>
         <h3>Данные для замера</h3>
-        <p class="csub">Четыре поля. Ничего лишнего.</p>
+        <p class="csub">Три поля. Контакт не нужен — бот сам пришлёт заявку.</p>
         <div class="row">
           <div><label for="lCompany">Компания</label><input id="lCompany" name="company" type="text" placeholder="Клиника «Северный берег»" required></div>
           <div><label for="lNiche">Ниша</label><input id="lNiche" name="niche" type="text" placeholder="стоматология" required></div>
         </div>
-        <div class="row">
-          <div><label for="lCity">Город или район</label><input id="lCity" name="city" type="text" placeholder="Химки" required></div>
-          <div><label for="lContact">Контакт</label><input id="lContact" name="contact" type="text" placeholder="@username, телефон или почта" required></div>
-        </div>
+        <label for="lCity">Город или район</label><input id="lCity" name="city" type="text" placeholder="Химки" required>
         <label for="lComment">Комментарий — необязательно</label>
         <textarea id="lComment" name="comment" placeholder="Сайт, конкуренты, что уже пробовали"></textarea>
         <button class="btn btn-primary send" type="submit" id="leadBtn"><svg><use href="#i-tg"/></svg>Собрать заявку и открыть Telegram</button>
         <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
-        <p class="form-note">Кнопка копирует текст и открывает чат <a href="https://t.me/dimastarovoitov" target="_blank" rel="noopener">@dimastarovoitov</a>. Вставьте текст — это одно действие.</p>
+        <p class="form-note">Кнопка копирует текст и открывает чат <a href="https://t.me/BestGeoAudit_bot" target="_blank" rel="noopener">@BestGeoAudit_bot</a>. Вставьте текст — это одно действие.</p>
       </form>
 
       <div>
         <div class="cdirect">
-          <a class="crow" href="https://t.me/dimastarovoitov" target="_blank" rel="noopener">
+          <a class="crow" href="https://t.me/BestGeoAudit_bot" target="_blank" rel="noopener">
             <svg><use href="#i-tg"/></svg>
-            <span><b>Telegram</b><span>@dimastarovoitov</span></span>
-            <svg class="arr"><use href="#i-arrow"/></svg>
-          </a>
-          <a class="crow" href="mailto:starovojtovdmitrij@outlook.com?subject=GEO-%D0%B0%D1%83%D0%B4%D0%B8%D1%82">
-            <svg><use href="#i-mail"/></svg>
-            <span><b>Почта</b><span>starovojtovdmitrij@outlook.com</span></span>
-            <svg class="arr"><use href="#i-arrow"/></svg>
-          </a>
-          <a class="crow" href="tel:+79313924318">
-            <svg><use href="#i-phone"/></svg>
-            <span><b>Телефон</b><span>+7 931 392-43-18</span></span>
+            <span><b>Telegram</b><span>@BestGeoAudit_bot</span></span>
             <svg class="arr"><use href="#i-arrow"/></svg>
           </a>
         </div>
+        <div class="steps-mini">
+          <div class="sm-item"><span class="sm-n">1</span><div><b>Пишете боту</b><p>Ниша, город, название. Можно сайт и что уже пробовали.</p></div></div>
+          <div class="sm-item"><span class="sm-n">2</span><div><b>Отвечаю в тот же чат</b><p>Скажу, что покажет замер и сколько это стоит. Без звонков и почты.</p></div></div>
+          <div class="sm-item"><span class="sm-n">3</span><div><b>Делаю замер</b><p>3 рабочих дня, отчёт PDF. Оплата — после того как увидите, что входит.</p></div></div>
+        </div>
+        <div class="note-soft"><b>Почему бот.</b> Номер и почту писать не нужно: всё общение внутри Telegram, ваши данные не гуляют по сайту.</div>
         <div class="note-soft"><b>Когда отвечу.</b> В будни — обычно в течение нескольких часов, вечером и в выходные — на следующий день.</div>
-        <div class="note-soft"><b>Про данные.</b> Нужны только название, город и сайт. Доступы к админке не требуются.</div>
       </div>
     </div>
   </div>
@@ -586,7 +583,7 @@
       <span class="logo-mark"><svg viewBox="0 0 64 64"><use href="#i-mark"/></svg></span>
       <div>
         <b>GEO-аудит</b>
-        <div>Проверка видимости в ответах нейросетей. Диагностика, внедрение, сопровождение.<br>Дмитрий Старовойтов · Москва · <a href="tel:+79313924318">+7 931 392-43-18</a></div>
+        <div>Проверка видимости в ответах нейросетей. Диагностика, внедрение, сопровождение.<br>Связаться: <a href="https://t.me/BestGeoAudit_bot" target="_blank" rel="noopener">@BestGeoAudit_bot</a></div>
       </div>
     </div>
     <div class="foot-links">
