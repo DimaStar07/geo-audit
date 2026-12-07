@@ -83,6 +83,31 @@ h3{font-size:16px;letter-spacing:-.015em;line-height:1.3}
 /* полоса прочитанного под шапкой */
 .hdr::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:var(--read,0%);background:linear-gradient(90deg,var(--accent-2),var(--accent));transition:width .1s linear;opacity:0}
 .hdr.is-scrolled::after{opacity:1}
+
+/* ── ТАЙМКОДЫ НА ПОЛОСЕ ──────────────────────────────── */
+.timeline{position:absolute;left:0;right:0;bottom:-1px;height:2px;opacity:0;transition:opacity .25s;z-index:2}
+.hdr.is-scrolled .timeline{opacity:1}
+/* сама полоса-основа, чтобы точки читались на светлом */
+.timeline-track{position:absolute;inset:0;background:rgba(11,29,50,.07)}
+.tl-mark{position:absolute;top:50%;transform:translate(-50%,-50%);width:14px;height:14px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;z-index:3}
+.tl-mark::before{content:"";width:5px;height:5px;border-radius:50%;background:#B9C4D2;box-shadow:0 0 0 1.5px var(--paper);transition:background .18s,transform .18s,box-shadow .18s}
+.tl-mark:hover::before,.tl-mark:focus-visible::before{background:var(--accent);transform:scale(1.5)}
+.tl-mark.is-on::before{background:var(--accent);transform:scale(1.35)}
+.tl-mark:focus{outline:none}
+.tl-mark:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:50%}
+/* подпись при наведении */
+.tl-mark::after{content:attr(data-label);position:absolute;top:14px;left:50%;transform:translateX(-50%) translateY(-4px);white-space:nowrap;
+  font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:-.01em;color:#fff;background:var(--navy);
+  padding:5px 9px;border-radius:6px;pointer-events:none;opacity:0;transition:opacity .16s,transform .16s;
+  box-shadow:0 4px 14px -4px rgba(11,29,50,.5)}
+.tl-mark::after{--x:0}
+.tl-mark:hover::after,.tl-mark:focus-visible::after{opacity:1;transform:translateX(-50%) translateY(0)}
+/* у крайних точек подпись не уезжает за экран */
+.tl-mark[data-edge="l"]::after{left:0;transform:translateX(0) translateY(-4px)}
+.tl-mark[data-edge="l"]:hover::after,.tl-mark[data-edge="l"]:focus-visible::after{transform:translateX(0) translateY(0)}
+.tl-mark[data-edge="r"]::after{left:auto;right:0;transform:translateX(0) translateY(-4px)}
+.tl-mark[data-edge="r"]:hover::after,.tl-mark[data-edge="r"]:focus-visible::after{transform:translateX(0) translateY(0)}
+@media(max-width:940px){.timeline{display:none}}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15.5px;letter-spacing:-.03em;flex:none}
 .logo-mark{width:30px;height:30px;border-radius:9px;background:var(--navy);color:var(--accent);display:grid;place-items:center;flex:none;box-shadow:0 1px 3px rgba(11,29,50,.22)}
 .logo-mark svg{width:19px;height:19px}
