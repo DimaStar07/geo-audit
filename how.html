@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://dimastar07.github.io/geo-audit/assets/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230B1D32'/%3E%3Cpath d='M14 44l12-20 9 12 13-22' fill='none' stroke='%23FF7A1A' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='48' cy='14' r='4.2' fill='%23FF7A1A'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=20261208b">
+<link rel="stylesheet" href="styles.css?v=20261208c">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -40,17 +40,18 @@
   <div class="hdr-in">
     <a class="logo" href="index.html">
       <span class="logo-mark"><svg viewBox="0 0 64 64"><path d="M14 44l12-20 9 12 13-22" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="14" r="4.2" fill="currentColor"/></svg></span>
-      <span>GEO-аудит<small>методика</small></span>
+      <span>GEO-аудит<small>нейросети о бизнесе</small></span>
     </a>
     <nav class="nav" aria-label="Основная навигация" id="nav">
-      <a href="index.html">Главная</a>
-      <a href="index.html#demo">Демо</a>
-      <a href="how.html" aria-current="page">Как считаем</a>
-      <a href="geo-audit.html">Что такое GEO-аудит</a>
+      <a href="index.html#services">Услуги</a>
       <a href="index.html#demo">Живой замер</a>
-      <a href="index.html#faq">FAQ</a>
+      <a href="how.html">Методика</a>
+      <a href="sample.html">Пример</a>
+      <a href="geo-audit.html">Что такое GEO</a>
+      <a href="index.html#faq">Вопросы</a>
+      <a href="index.html#contact">Контакты</a>
     </nav>
-    <a class="btn btn-primary btn-sm hdr-cta" href="index.html#contact">Заявка</a>
+    <a class="btn btn-primary btn-sm hdr-cta" href="index.html#contact">Оставить заявку</a>
       <button class="nav-btn" type="button" id="navBtn" aria-label="Меню" aria-expanded="false" aria-controls="nav">
         <span></span><span></span><span></span>
       </button>
@@ -152,6 +153,28 @@
     </div>
   </section>
 
+  <section id="economics">
+    <div class="sec-head"><div class="sec-kicker">Экономика</div><h2>Как процент видимости превращается в рубли</h2><p class="sec-sub">Открытая формула, по которой считаются потери в отчёте. Все входные данные указываются со ссылкой на источник, чтобы цифру можно было перепроверить.</p></div>
+    <div class="matrix-wrap">
+      <div class="matrix-scroll" style="max-height:none">
+        <table class="rep-table" style="margin:0;border:0">
+          <thead><tr><th style="width:34%">Шаг</th><th>Что берём</th><th style="width:26%">Пример: булочная</th></tr></thead>
+          <tbody>
+            <tr><td><b>1. Спрос района</b></td><td>Сколько человек в месяц ищут вашу нишу «рядом» — из открытых данных карт и поиска по гео-запросам.</td><td>≈ 1 100 запросов</td></tr>
+            <tr><td><b>2. Доля AI-запросов</b></td><td>Какая часть этих людей спрашивает нейросеть, а не только карты. Средняя по нише, консервативно.</td><td>≈ 34% → 370</td></tr>
+            <tr><td><b>3. Ваша доля</b></td><td>Процент ответов, где назвали вас, из замера. Остальное — потери.</td><td>0 из 25 → 370 мимо</td></tr>
+            <tr><td><b>4. Конверсия</b></td><td>Сколько из получивших рекомендацию доходят до покупки. Ниже, чем по рекламе: человек ещё выбирает.</td><td>≈ 8% → 30 человек</td></tr>
+            <tr><td><b>5. Деньги</b></td><td>Умножаем на средний чек вашей точки. Чек берём из ваших данных или из медианы по нише.</td><td>30 × 600 ₽ = 18 000 ₽/мес</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="honest" style="margin-top:18px">
+      <svg viewBox="0 0 24 24"><path d="M12 3l9 17H3L12 3z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9v5M12 17h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      <p><b>Это оценка, а не гарантия.</b> Мы не знаем, сколько именно людей пришли бы из нейросетей, — такого замера не существует ни у кого. Цифра нужна, чтобы сравнивать порядок величин: «несколько тысяч в месяц» против «пяти тысяч за отчёт». Все допущения в отчёте подписаны, и вы можете заменить их своими.</p>
+    </div>
+  </section>
+
   <section>
     <div class="method">
       <h2>Что вы получаете на руки</h2>
@@ -197,6 +220,7 @@
     </div>
   </div>
 </footer>
-<script src="nav.js?v=20261208b"></script>
+<script src="analytics.js?v=20261208c"></script>
+<script src="nav.js?v=20261208c"></script>
 </body>
 </html>
