@@ -328,11 +328,29 @@ table.matrix tfoot td{background:var(--alt);font-family:var(--mono);font-weight:
 .lc-axis{display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;color:#9AA7B6;margin:5px 0 0 99px;padding-right:95px}
 .chart-note{display:flex;justify-content:space-between;gap:10px;font-family:var(--mono);font-size:9.5px;color:var(--muted);margin-top:9px;padding-top:9px;border-top:1px solid var(--line)}
 
-.answers-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:22px 0 12px;flex-wrap:wrap}
+.answers-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 12px;flex-wrap:wrap}
 .answers-head h3{font-size:15px}
-.answers-head .lg{display:flex;gap:13px;font-size:10.5px;color:var(--muted);flex-wrap:wrap}
+.answers-head .lg{display:flex;gap:13px;font-size:10.5px;color:var(--ink-2);flex-wrap:wrap}
 .answers-head .lg span{display:inline-flex;align-items:center;gap:5px}
 .answers-head .lg i{width:8px;height:8px;border-radius:50%}
+
+/* свёрнутый блок «что именно ответила модель» */
+.answers-toggle{display:flex;align-items:center;gap:10px;width:100%;margin:22px 0 0;padding:13px 15px;border:1px solid var(--line);border-radius:11px;background:#fff;cursor:pointer;text-align:left;font-family:inherit;transition:border-color .15s,background .15s}
+.answers-toggle:hover{border-color:var(--line-2);background:var(--alt)}
+.answers-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.answers-toggle .ans-ttl{font-size:15px;font-weight:700;color:var(--ink)}
+.answers-toggle .ans-hint{font-size:11.5px;color:var(--ink-2);margin-left:auto}
+.answers-toggle .ans-chev{width:18px;height:18px;color:var(--ink-2);flex:none;transition:transform .2s var(--ease)}
+.answers-toggle[aria-expanded="true"]{border-bottom-left-radius:0;border-bottom-right-radius:0;border-color:var(--line-2)}
+.answers-toggle[aria-expanded="true"] .ans-chev{transform:rotate(180deg)}
+.answers-toggle[aria-expanded="true"] .ans-hint{color:var(--muted)}
+.answers-body{padding:14px 15px 15px;border:1px solid var(--line-2);border-top:0;border-radius:0 0 11px 11px;background:var(--alt)}
+.answers-body[hidden]{display:none}
+@media (max-width:600px){
+  .answers-toggle{padding:12px 13px;gap:8px}
+  .answers-toggle .ans-ttl{font-size:14px}
+  .answers-toggle .ans-hint{display:none}
+}
 
 /* ── разметка, которую генерирует app.js ─────────────────── */
 .survey-row{display:flex;align-items:center;gap:10px;font-size:12px;padding:6px 0;color:var(--ink-2);border-bottom:1px dashed var(--line)}
@@ -375,7 +393,7 @@ table.matrix td.v-none .sym{background:var(--alt);color:var(--muted)}
 .acard-verdict.v-competitor{background:#FEF6E7;color:#93610A}
 .acard-verdict.v-none{background:var(--alt);color:var(--muted)}
 .acard-q{font-size:10.5px;color:var(--muted);margin-bottom:7px;font-family:var(--mono)}
-.acard-quote{font-size:12.5px;line-height:1.6;color:var(--ink-2);white-space:pre-wrap}
+.acard-quote{font-size:13px;line-height:1.65;color:var(--ink);white-space:pre-wrap}
 .acard-quote .b{background:rgba(255,122,26,.16);border-radius:3px;padding:0 2px;font-weight:700;color:var(--mint-3)}
 .acard-foot{display:flex;justify-content:space-between;gap:10px;margin-top:9px;padding-top:8px;border-top:1px solid var(--line);font-size:10px;color:var(--muted);flex-wrap:wrap}
 .acard-foot .src{font-family:var(--mono);font-size:9.5px}
