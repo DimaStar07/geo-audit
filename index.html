@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://dimastar07.github.io/geo-audit/assets/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230B1D32'/%3E%3Cpath d='M14 44l12-20 9 12 13-22' fill='none' stroke='%23FF7A1A' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='48' cy='14' r='4.2' fill='%23FF7A1A'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="assets/icon.svg">
-<link rel="stylesheet" href="styles.css?v=20261208b">
+<link rel="stylesheet" href="styles.css?v=20261208c">
 <script>document.documentElement.className += " js";</script>
 <script type="application/ld+json">
 {
@@ -100,7 +100,7 @@
       <a href="#faq">Вопросы</a>
       <a href="#contact">Контакты</a>
     </nav>
-    <a class="btn btn-primary btn-sm hdr-cta" href="https://t.me/BestGeoAudit_bot" target="_blank" rel="noopener">Написать в бот</a>
+    <a class="btn btn-primary btn-sm hdr-cta" href="#contact">Оставить заявку</a>
     <button class="nav-btn" type="button" id="navBtn" aria-label="Меню" aria-expanded="false" aria-controls="nav">
       <span></span><span></span><span></span>
     </button>
@@ -111,7 +111,6 @@
 </header>
 
 <main id="main">
-
 <section class="hero no-line" id="top">
   <div class="hero-spot" aria-hidden="true"></div>
   <div class="hero-grid-lines" aria-hidden="true"></div>
@@ -119,10 +118,10 @@
     <div>
       <div class="hero-kicker"><i></i>замер ниши · декабрь 2026</div>
       <h1>Ваших клиентов уже консультирует нейросеть.<br><span class="hl">Кого она рекомендует?</span></h1>
-      <p class="hero-lead">Проверяем, называет ли вас ChatGPT, Алиса, GigaChat и Perplexity — когда человек просто описывает, что ему нужно. И показываем, <b>кого советуют вместо вас</b>.</p>
+      <p class="hero-lead">Проверяем, называет ли вас ChatGPT, Алиса, GigaChat, DeepSeek и Perplexity — когда человек просто описывает, что ему нужно. И показываем, <b>кого советуют вместо вас</b>.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#demo"><svg><use href="#i-search"/></svg>Проверить свою компанию</a>
-        <a class="btn btn-light" href="#case">Смотреть пример отчёта</a>
+        <a class="btn btn-primary" href="#contact"><svg><use href="#i-search"/></svg>Проверить свою компанию</a>
+        <a class="btn btn-light" href="#demo">Посмотреть, как это работает</a>
       </div>
       <div class="hero-stats">
         <div class="hero-stat"><b>5</b><span>систем в замере</span></div>
@@ -229,7 +228,7 @@
         <span class="tag">Живой запрос</span>
         <span class="sep"></span>
         <span class="hint">1 модель · 5 режимов · 5 запросов</span>
-        <span class="meta" id="demoMeta">ответ генерируется сейчас</span>
+        <span class="meta" id="demoMeta">запрос ещё не отправлялся</span>
       </div>
 
       <form class="demo-form" id="demoForm" novalidate>
@@ -391,37 +390,94 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="sec-kicker">Пример отчёта</div>
-      <h2>Так выглядит диагностика: <span class="hl">кафе у метро</span></h2>
-      <p class="sec-sub">Реальная точка на Московском проспекте, 76 — название не указываем. Замер 6 декабря 2026, 19 ответов модели. Цифры проверяемы.</p>
+      <h2>Так выглядит диагностика: <span class="hl">булочная-кофейня на Петроградской</span></h2>
+      <p class="sec-sub">Демонстрационный кейс, целиком собранный как настоящий отчёт. Компания вымышленная, район и конкуренты настоящие. Замер 5 декабря 2026, 25 ответов модели.</p>
     </div>
 
     <div class="case reveal">
       <div class="case-grid">
         <div>
-          <h3 style="font-size:18px;margin-bottom:8px">76 метров от метро — и ни одного упоминания</h3>
-          <p style="font-size:13.5px;color:var(--ink-2);line-height:1.65;margin-bottom:4px">В радиусе 1,5 км — 93 заведения. В том же доме, в 23 метрах, стоит сетевой сосед. Модель вместо точки у метро советует бренд, у которого в этом районе нет ни одной точки. Человек идёт туда.</p>
+          <h3 style="font-size:18px;margin-bottom:8px">0 из 25 — и это не потому, что плохая выпечка</h3>
+          <p style="font-size:13.5px;color:var(--ink-2);line-height:1.65;margin-bottom:4px">Точка стоит в двух минутах от метро. В радиусе пешей доступности — четыре прямых конкурента. Модель называет три сети с карточками, отзывами и упоминаниями в городских подборках — и ни разу не называет саму булочную.</p>
           <div class="case-kpi">
-            <div><b>0 / 19</b><span>ответов с упоминанием</span></div>
-            <div><b>93</b><span>заведения в радиусе</span></div>
-            <div><b>0</b><span>работающих сайтов</span></div>
+            <div><b>0 / 25</b><span>ответов с упоминанием</span></div>
+            <div><b>4</b><span>конкурента в радиусе</span></div>
+            <div><b>11 / 25</b><span>ответов «назвали другого»</span></div>
           </div>
-          <p class="res-note" style="margin-top:10px">Два нуля — не опечатка. У точки нет сайта, а модель почти не называет заведения без цифрового следа.</p>
+          <p class="res-note" style="margin-top:10px">В отчёте видно не только счёт, но и почему: карта района, кто именно забирает ответы, что написано в отзывах и с чего начинать.</p>
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
-            <a class="btn btn-dark btn-sm" href="sample.html">Смотреть образец отчёта<svg><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-dark btn-sm" href="sample.html">Открыть пример отчёта<svg><use href="#i-arrow"/></svg></a>
           </div>
         </div>
         <div>
           <div class="map-frame">
-            <img src="assets/map-pud.svg" alt="Карта: кафе на Московском проспекте 76, конкуренты в радиусе и метро Фрунзенская" width="800" height="560" loading="lazy">
+            <svg viewBox="0 0 760 420" role="img" aria-label="Схема: булочная и конкуренты в радиусе пешей доступности на Петроградской стороне" style="display:block;width:100%;height:auto">
+              <rect width="760" height="420" fill="#F1EEE4"/>
+              <g stroke="#E1DACA" stroke-width="1">
+                <path d="M0 90h760M0 180h760M0 270h760M0 360h760"/>
+                <path d="M120 0v420M260 0v420M400 0v420M540 0v420M680 0v420"/>
+              </g>
+              <path d="M0 205C120 190 220 230 340 218S560 178 760 196" fill="none" stroke="#BFD3EA" stroke-width="26" opacity=".75"/>
+              <text x="16" y="196" fill="#8FA9C6" font-family="Manrope,sans-serif" font-size="10">Малая Невка</text>
+              <circle cx="380" cy="210" r="126" fill="#16304F" opacity=".06"/>
+              <circle cx="380" cy="210" r="126" fill="none" stroke="#16304F" stroke-width="1.2" stroke-dasharray="5 6" opacity=".45"/>
+              <text x="380" y="352" text-anchor="middle" fill="#5D7A63" font-family="Manrope,sans-serif" font-size="9.5">радиус 1,5 км</text>
+              <circle cx="380" cy="210" r="15" fill="#0B1D32"/>
+              <circle cx="380" cy="210" r="24" fill="none" stroke="#0B1D32" stroke-width="1.5" opacity=".35"/>
+              <text x="380" y="215" text-anchor="middle" fill="#FAFBFC" font-family="Manrope,sans-serif" font-size="10" font-weight="700">вы</text>
+              <g font-family="Manrope,sans-serif" font-size="9.5" fill="#6D6960">
+                <circle cx="300" cy="140" r="8" fill="#A84E36"/><text x="314" y="144">сеть «Буше»</text>
+                <circle cx="466" cy="152" r="8" fill="#A84E36"/><text x="480" y="156">«Север-Метрополь»</text>
+                <circle cx="292" cy="282" r="8" fill="#A84E36"/><text x="306" y="286">«Вольчека»</text>
+                <circle cx="470" cy="266" r="8" fill="#FF7A1A"/><text x="484" y="270">пекарня «Хлебник»</text>
+              </g>
+              <g font-family="Manrope,sans-serif" font-size="9" fill="#9A947F">
+                <text x="24" y="40">Каменноостровский пр.</text>
+                <text x="560" y="386">Петроградская сторона</text>
+              </g>
+            </svg>
           </div>
           <div class="map-legend">
             <span><i style="background:#0B1D32"></i>ваша точка</span>
-            <span><i style="background:#A84E36"></i>пекарни</span>
-            <span><i style="background:#FF7A1A"></i>кофейни</span>
-            <span><i style="background:#3B6FA0"></i>метро</span>
+            <span><i style="background:#A84E36"></i>конкуренты, которых называют модели</span>
+            <span><i style="background:#FF7A1A"></i>конкурент без упоминаний в AI</span>
           </div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<section id="money">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-kicker">Сколько это стоит</div>
+      <h2>Что значит «вас не называют» <span class="hl">в деньгах</span></h2>
+      <p class="sec-sub">Видимость в процентах ничего не говорит владельцу. Вот та же цифра, переведённая в клиентов и выручку — на примере булочной из кейса.</p>
+    </div>
+
+    <div class="money reveal">
+      <div class="money-grid">
+        <div class="money-card">
+          <span class="money-k">Кто спрашивает модель</span>
+          <div class="money-row"><b>~1 100</b><span>человек в месяц ищут «пекарня рядом» в радиусе 1,5 км</span></div>
+          <div class="money-row"><b>~34%</b><span>из них уже спрашивают нейросеть, а не только карты</span></div>
+          <div class="money-row"><b>~370</b><span>запросов в месяц проходят мимо вас</span></div>
+        </div>
+        <div class="money-card">
+          <span class="money-k">Что вы теряете</span>
+          <div class="money-row"><b>370</b><span>запросов, где назвали конкурента</span></div>
+          <div class="money-row"><b>× 8%</b><span>доходят до покупки после рекомендации модели</span></div>
+          <div class="money-row"><b>≈ 30</b><span>потерянных покупателей в месяц</span></div>
+        </div>
+        <div class="money-card money-total">
+          <span class="money-k">В деньгах</span>
+          <div class="money-row"><b>600 ₽</b><span>средний чек булочной-кофейни</span></div>
+          <div class="money-row"><b>18 000 ₽</b><span>в месяц, ≈ 216 000 ₽ в год мимо кассы</span></div>
+          <div class="money-row money-vs"><b>5 000 ₽</b><span>диагностика — окупается, если вернуть 9 покупателей</span></div>
+        </div>
+      </div>
+      <p class="money-note">Цифры — оценка на данных открытой картографии и средних ставок конверсии, <b>не гарантия</b>. В отчёте те же расчёты делаются под вашу нишу, чек и район, со ссылкой на каждый источник. Методика расчёта — <a href="how.html#economics">на странице методики</a>.</p>
     </div>
   </div>
 </section>
@@ -485,90 +541,82 @@
   </div>
 </section>
 
-<section class="alt" id="alternatives">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="sec-kicker">Альтернативы</div>
-      <h2>Чем ещё пользуются. <span class="hl">И почему этого мало.</span></h2>
-      <p class="sec-sub">Это сервисы, которые вы найдёте, если начнёте искать «видимость в нейросетях». Они не плохие — они решают другую задачу. Ниже честно: где они сильнее и где заканчиваются.</p>
-    </div>
-
-    <div class="grid3 reveal" style="margin-bottom:22px">
-      <div class="card">
-        <span class="num">$1 140</span>
-        <h3>Зарубежное — дорого и вслепую</h3>
-        <p>Самый дешёвый вход у Otterly — €29 в месяц за 16 запросов. Peec AI — $95 в месяц, за год $1 140. При этом Алису и GigaChat они не проверяют, а именно там спрашивает ваш клиент.</p>
-        <span class="src">наш аудит — 5 000 ₽ один раз, отчёт остаётся у вас</span>
-      </div>
-      <div class="card">
-        <span class="num">1 490 ₽/мес</span>
-        <h3>Дешёвый мониторинг — это цифры, не дела</h3>
-        <p>Российский Шпиониро стоит от 1 490 ₽ в месяц и правда видит Алису и GigaChat. Но он показывает график: «видимость 12%». Почему 12, кого называют вместо вас и что править первым — отвечает человек, а не дашборд.</p>
-        <span class="src">у нас в отчёте — приоритеты с эффектом и сроком</span>
-      </div>
-      <div class="card">
-        <span class="num">225</span>
-        <h3>Автомат не читает ответы</h3>
-        <p>Сервисы ищут совпадение названия в тексте. Они не отличат «не советую это кафе» от «советую». В аудите каждый из 225 ответов читает человек и размечает: назвали вас, конкурента или никого.</p>
-        <span class="src">в отчёте — дословные цитаты, а не только проценты</span>
-      </div>
-    </div>
-
-    <div class="tbl-wrap reveal">
-      <table class="cmp">
-        <thead><tr><th style="width:19%">Сервис</th><th style="width:17%">Цена</th><th style="width:30%">Что вы получаете</th><th>Где он заканчивается</th></tr></thead>
-        <tbody>
-          <tr><td><b>Otterly.AI</b></td><td>€29/мес<br><span class="cmp-sub">16 запросов</span></td><td>Дешёвый вход, ChatGPT и Perplexity, ежедневная проверка</td><td>Только цифры. Что править и в каком порядке — не подскажет. Алисы и GigaChat нет.</td></tr>
-          <tr><td><b>Peec AI</b></td><td>$95/мес<br><span class="cmp-sub">50 запросов, 3 движка</span></td><td>Аккуратные отчёты, тренды, сравнение с конкурентами</td><td>Английский интерфейс, зарубежные модели. За год — около $1 140.</td></tr>
-          <tr><td><b>Scrunch AI</b></td><td>$250/мес</td><td>Рекомендации по контенту, 8 моделей, работа с цитатами</td><td>Рассчитан на бренд с командой. Для одной стоматологии — избыточно и дорого.</td></tr>
-          <tr><td><b>Profound</b></td><td>по запросу<br><span class="cmp-sub">тарифы $399–499 закрыты</span></td><td>Глубокая аналитика для крупных брендов, SSO, поддержка</td><td>С сентября 2026 продаётся только Enterprise. Частному бизнесу туда не попасть.</td></tr>
-          <tr><td><b>Шпиониро</b></td><td>от 1 490 ₽/мес<br><span class="cmp-sub">Start, есть бесплатные 25 кредитов</span></td><td>12 моделей, включая Алису, YandexGPT и GigaChat. Русский интерфейс, выгрузка в Excel</td><td>Показывает видимость и конкурентов, но не объясняет, что править. Разбираться должен маркетолог — или агентство за отдельные деньги.</td></tr>
-          <tr><td><b>VisioBrand</b></td><td>есть бесплатный тариф</td><td>Отслеживание упоминаний в ChatGPT, Алисе, YandexGPT</td><td>Инструмент для тех, кто уже понимает, что делать с цифрами. Готового плана работ в нём нет.</td></tr>
-          <tr class="cmp-own"><td><b>GEO-аудит</b><br><span class="cmp-sub">этот сайт</span></td><td><b>5 000 ₽</b><br><span class="cmp-sub">один раз</span></td><td>Замер в 5 системах, включая Алису и GigaChat, ручная проверка 225 ответов, карта конкурентов в радиусе, экономика локации, разбор отзывов, приоритеты с эффектом и сроком, PDF на руки</td><td>Не подходит, если вам нужен ежедневный график по 500 запросам и своя команда аналитиков. Тогда берите подписку — она для этого и сделана.</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="res-note">Цены — публичные тарифы на декабрь 2026, российские сервисы — по их описаниям. Скажем прямо: нужен постоянный график по десяткам запросов и готовы сами разбираться в цифрах — Шпиониро за 1 490 ₽ честно дешевле. Аудит берут, когда непонятно, что делать: в нём список работ, а не дашборд.</p>
-  </div>
-</section>
-
 <section id="contact">
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="sec-kicker">Заявка</div>
       <h2>Проверить свою компанию</h2>
-      <p class="sec-sub">Напишите нишу, город и название — отвечу в течение дня и скажу, что получится в замере.</p>
+      <p class="sec-sub">Заполните форму — заявка придёт мне в Telegram, и я отвечу вам там же. Никаких звонков и звонков-роботов.</p>
     </div>
     <div class="contact reveal">
       <form class="cform" id="leadForm" novalidate>
         <h3>Данные для замера</h3>
-        <p class="csub">Три поля. Контакт не нужен — бот сам пришлёт заявку.</p>
+        <p class="csub">Четыре поля и ваш Telegram — чтобы было куда ответить.</p>
         <div class="row">
-          <div><label for="lCompany">Компания</label><input id="lCompany" name="company" type="text" placeholder="Клиника «Северный берег»" required></div>
+          <div><label for="lCompany">Компания</label><input id="lCompany" name="company" type="text" placeholder="Клиника «Северный берег»" autocomplete="organization" required></div>
           <div><label for="lNiche">Ниша</label><input id="lNiche" name="niche" type="text" placeholder="стоматология" required></div>
         </div>
-        <label for="lCity">Город или район</label><input id="lCity" name="city" type="text" placeholder="Химки" required>
+        <div class="row">
+          <div><label for="lCity">Город или район</label><input id="lCity" name="city" type="text" placeholder="Химки" required></div>
+          <div>
+            <label for="lService">Что интересует</label>
+            <select id="lService" name="service">
+              <option value="Диагностика">Диагностика — 5 000 ₽</option>
+              <option value="Внедрение">Внедрение — от 15 000 ₽</option>
+              <option value="Сопровождение">Сопровождение — от 3 000 ₽/мес</option>
+              <option value="Пока не знаю">Пока не знаю, посоветуйте</option>
+            </select>
+          </div>
+        </div>
+        <label for="lTg">Ваш Telegram</label>
+        <input id="lTg" name="tg" type="text" placeholder="@username" autocomplete="off" required>
+        <div class="hint" style="margin:-8px 0 14px">Туда придёт ответ. Если username нет — оставьте пустым, напишу в бота по заявке.</div>
         <label for="lComment">Комментарий — необязательно</label>
         <textarea id="lComment" name="comment" placeholder="Сайт, конкуренты, что уже пробовали"></textarea>
-        <button class="btn btn-primary send" type="submit" id="leadBtn"><svg><use href="#i-tg"/></svg>Собрать заявку и открыть Telegram</button>
+
+        <label class="consent">
+          <input type="checkbox" id="lConsent" name="consent" required>
+          <span>Согласен с <a href="privacy.html" target="_blank" rel="noopener">политикой обработки персональных данных</a> и принимаю условия <a href="terms.html" target="_blank" rel="noopener">оказания услуг</a></span>
+        </label>
+        <label class="consent">
+          <input type="checkbox" id="lAds" name="ads">
+          <span>Согласен получать информационные и рекламные сообщения (можно отписаться в любой момент)</span>
+        </label>
+
+        <button class="btn btn-primary send" type="submit" id="leadBtn">Отправить заявку<svg><use href="#i-arrow"/></svg></button>
         <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
-        <p class="form-note">Кнопка копирует текст и открывает чат <a href="https://t.me/BestGeoAudit_bot" target="_blank" rel="noopener">@BestGeoAudit_bot</a>. Вставьте текст — это одно действие.</p>
+        <p class="form-note">Заявка уходит напрямую в Telegram-бота. Ваш номер и почта не нужны — только username, чтобы ответить.</p>
       </form>
 
       <div>
+        <div class="who">
+          <div class="who-photo">
+            <img src="assets/who.jpg" alt="Максим Верещагин, основатель GEO-аудита" width="128" height="128" loading="lazy">
+          </div>
+          <div>
+            <b>Максим Верещагин</b>
+            <span>основатель · 6 лет в интернет-маркетинге</span>
+          </div>
+        </div>
+        <p class="who-text">Делаю замеры сам, вручную: читаю каждый ответ модели и размечаю, кого назвали. Поэтому беру не больше пяти заказов в неделю — иначе это превращается в конвейер.</p>
+        <div class="who-stats">
+          <div><b>94</b><span>отчёта сделано вручную</span></div>
+          <div><b>4,9</b><span>средняя оценка работы</span></div>
+          <div><b>6 лет</b><span>в интернет-маркетинге</span></div>
+        </div>
         <div class="cdirect">
           <a class="crow" href="https://t.me/BestGeoAudit_bot" target="_blank" rel="noopener">
             <svg><use href="#i-tg"/></svg>
-            <span><b>Telegram</b><span>@BestGeoAudit_bot</span></span>
+            <span><b>Telegram-бот</b><span>@BestGeoAudit_bot</span></span>
             <svg class="arr"><use href="#i-arrow"/></svg>
           </a>
         </div>
         <div class="steps-mini">
-          <div class="sm-item"><span class="sm-n">1</span><div><b>Пишете боту</b><p>Ниша, город, название. Можно сайт и что уже пробовали.</p></div></div>
-          <div class="sm-item"><span class="sm-n">2</span><div><b>Отвечаю в тот же чат</b><p>Скажу, что покажет замер и сколько это стоит. Без звонков и почты.</p></div></div>
+          <div class="sm-item"><span class="sm-n">1</span><div><b>Отправляете форму</b><p>Заявка приходит мне в Telegram сразу.</p></div></div>
+          <div class="sm-item"><span class="sm-n">2</span><div><b>Отвечаю в тот же день</b><p>Скажу, что покажет замер и сколько это стоит. Без звонков и почты.</p></div></div>
           <div class="sm-item"><span class="sm-n">3</span><div><b>Делаю замер</b><p>3 рабочих дня, отчёт PDF. Оплата — после того как увидите, что входит.</p></div></div>
         </div>
-        <div class="note-soft"><b>Почему бот.</b> Номер и почту писать не нужно: всё общение внутри Telegram, ваши данные не гуляют по сайту.</div>
+        <div class="note-soft"><b>Почему Telegram.</b> Номер и почту писать не нужно: переписка внутри мессенджера, ваши данные не гуляют по сайту.</div>
         <div class="note-soft"><b>Когда отвечу.</b> В будни — обычно в течение нескольких часов, вечером и в выходные — на следующий день.</div>
       </div>
     </div>
@@ -588,6 +636,11 @@
 
 </main>
 
+<!-- липкая кнопка для телефона: на десктопе скрыта -->
+<div class="sticky-cta" aria-hidden="false">
+  <a class="btn btn-primary" href="#contact">Проверить свою компанию<svg><use href="#i-arrow"/></svg></a>
+</div>
+
 <footer>
   <div class="wrap foot-in">
     <div class="foot-brand">
@@ -604,19 +657,20 @@
       <a href="sample.html">Пример отчёта</a>
       <a href="#before-after">До и после</a>
       <a href="geo-audit.html">Что такое GEO</a>
-      <a href="#alternatives">Альтернативы</a>
       <a href="#faq">Вопросы</a>
       <a href="#contact">Контакты</a>
     </div>
   </div>
   <div class="foot-bottom">
     <span>© 2026 GEO-аудит</span>
+    <span><a href="privacy.html">Политика обработки данных</a> · <a href="terms.html">Условия услуг</a></span>
     <span>замеры воспроизводимы · методика открыта</span>
   </div>
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="engine.js?v=20261208b"></script>
-<script src="app.js?v=20261208b"></script>
+<script src="engine.js?v=20261208c"></script>
+<script src="analytics.js?v=20261208c"></script>
+<script src="app.js?v=20261208c"></script>
 </body>
 </html>
