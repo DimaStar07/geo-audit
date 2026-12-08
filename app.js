@@ -5,6 +5,8 @@
   var DATA = { faq: null };
   var REDUCED = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var TG = "BestGeoAudit_bot";
+  /* приёмник заявок — тот же воркер, что обслуживает бота */
+  var LEAD_API = "https://geo-relay-bot.pages.dev/lead";
 
   var VERDICT_LABEL = { brand: "назвали вас", competitor: "назвали конкурента", none: "никого конкретно" };
   var VERDICT_SYM = { brand: "✓", competitor: "↗", none: "—" };
@@ -64,9 +66,15 @@
     };
   }
 
+  function setMeta(text) {
+    var m = $("#demoMeta");
+    if (m) m.textContent = text;
+  }
+
   function renderSurvey(ctx) {
     $("#surveyNiche").textContent = ctx.brand + " · " + ctx.city;
-    $("#surveyCount").textContent = "1 / 1";
+    $("#surveyCount").textContent = "0 / 1";
+    setMeta("отправляю запрос…");
     var note = $("#surveyNote");
     if (note) note.textContent = "Отправляю один запрос в " + GEOEngine.MODEL_LABEL + ": она составит пять вопросов и ответит в пяти режимах. Это займёт 10–20 секунд.";
     $("#surveyRows").innerHTML = GEOEngine.MODES.map(function (m) {
@@ -85,6 +93,7 @@
       if (t) t.textContent = "готово";
     });
     $("#surveyCount").textContent = "1 / 1";
+    setMeta("ответ получен");
   }
 
   function renderLive(data) {
@@ -98,10 +107,11 @@
       "Конкурентов — в " + st.comp + ", никого конкретно — в " + st.none + ".";
 
     var tag = $("#resTag");
+    tag.classList.remove("ok", "mid");
     if (pct === 0) { tag.textContent = "вас не называют"; }
     else if (pct < 20) { tag.textContent = "низкая видимость"; }
-    else if (pct < 50) { tag.textContent = "заметно, но нестабильно"; }
-    else { tag.textContent = "высокая видимость"; }
+    else if (pct < 50) { tag.textContent = "заметно, но нестабильно"; tag.classList.add("mid"); }
+    else { tag.textContent = "высокая видимость"; tag.classList.add("ok"); }
     tag.style.background = pct >= 50 ? "var(--ok-bg)" : pct >= 20 ? "var(--warn-bg)" : "var(--bad-bg)";
     tag.style.color = pct >= 50 ? "var(--ok)" : pct >= 20 ? "var(--warn)" : "var(--bad)";
 
@@ -255,6 +265,7 @@
     result.classList.remove("on");
     survey.hidden = true;
     notfound.hidden = false;
+    setMeta("ошибка запроса");
     var t = $("#nfText");
     if (t) t.innerHTML = msg ||
       "Модель не ответила. Попробуйте ещё раз через минуту — бесплатный доступ ограничен по частоте.";
@@ -269,6 +280,7 @@
     var original = btn.innerHTML;
     btn.innerHTML = "Спрашиваю…";
     renderSurvey(ctx);
+    if (window.GEOStats) window.GEOStats.hit("demo_start");
     survey.scrollIntoView({ behavior: REDUCED ? "auto" : "smooth", block: "center" });
 
     GEOEngine.run(ctx, {
@@ -279,15 +291,20 @@
       },
       onRetry: function (sec) {
         $("#surveyCount").textContent = "ждём " + sec + " с";
+        setMeta("лимит частоты, повтор через " + sec + " с");
       }
     }).then(function (data) {
       markSurveyDone();
       renderLive(data);
+      setMeta("готово · " + new Date().toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" }));
+      if (window.GEOStats) window.GEOStats.hit("demo_ok");
     }).catch(function (err) {
       console.error(err);
       var msg = "Модель не ответила";
       if (err && (err.status === 402 || err.status === 429)) {
         msg = "Бесплатный API ограничивает частоту: один запрос примерно в минуту. Подождите и нажмите «Попробовать снова». Расширенный замер без этих ограничений — по заявке.";
+      } else if (err && err.status === 504) {
+        msg = "Модель не успела ответить за 45 секунд. Это не ваша ошибка — попробуйте ещё раз.";
       } else if (err && err.status >= 500) {
         msg = "Модель сейчас перегружена. Попробуйте через минуту.";
       } else if (err && /неполн|разобрал|JSON/.test(err.message || "")) {
@@ -408,29 +425,60 @@
   if (leadForm) {
     leadForm.addEventListener("submit", function (e) {
       e.preventDefault();
+      var status = $("#formStatus");
+      var btn = $("#leadBtn");
+      status.className = "form-status";
+
       var v = {
         company: $("#lCompany").value.trim(),
         niche: $("#lNiche").value.trim(),
         city: $("#lCity").value.trim(),
-        comment: $("#lComment").value.trim()
+        service: $("#lService") ? $("#lService").value : "",
+        tg: $("#lTg") ? $("#lTg").value.trim() : "",
+        comment: $("#lComment").value.trim(),
+        consent: !!($("#lConsent") && $("#lConsent").checked),
+        ads: !!($("#lAds") && $("#lAds").checked),
+        page: location.href
       };
-      var status = $("#formStatus");
-      status.className = "form-status";
+
       if (!v.company) { $("#lCompany").focus(); status.className = "form-status on warn"; status.textContent = "Нужно название компании — иначе непонятно, кого проверять."; return; }
       if (!v.niche) { $("#lNiche").focus(); status.className = "form-status on warn"; status.textContent = "Впишите нишу: стоматология, автосервис, барбершоп…"; return; }
       if (!v.city) { $("#lCity").focus(); status.className = "form-status on warn"; status.textContent = "Впишите город или район."; return; }
+      if (!v.consent) {
+        if ($("#lConsent")) $("#lConsent").focus();
+        status.className = "form-status on warn";
+        status.textContent = "Поставьте галочку согласия на обработку персональных данных.";
+        return;
+      }
 
-      var text = leadText(v);
-      copyText(text).then(function (copied) {
-        status.className = "form-status on ok";
-        status.innerHTML = copied
-          ? "Текст заявки скопирован. Открываю Telegram — вставьте его в чат бота и отправьте."
-          : "Открываю Telegram. Скопируйте текст ниже и отправьте в чат бота.";
-        if (!copied) {
-          status.innerHTML += '<br><textarea readonly style="margin-top:8px;width:100%;min-height:96px">' + esc(text) + "</textarea>";
+      var orig = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = "Отправляю…";
+      status.className = "form-status";
+      status.textContent = "Отправляю заявку…";
+
+      fetch(LEAD_API, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(v)
+      }).then(function (r) {
+        return r.json().catch(function () { return { ok: false }; });
+      }).then(function (res) {
+        if (res && res.ok) {
+          status.className = "form-status on ok";
+          status.innerHTML = "Заявка отправлена. Отвечу вам в Telegram в течение дня — обычно быстрее. Если хотите ускорить, напишите боту: <a href=\"https://t.me/" + TG + "\" target=\"_blank\" rel=\"noopener\">@" + TG + "</a>";
+          leadForm.reset();
+          toast("Заявка отправлена");
+          if (window.GEOStats) window.GEOStats.hit("lead_sent");
+        } else {
+          throw new Error((res && res.error) || "не прошло");
         }
-        window.open("https://t.me/" + TG, "_blank", "noopener");
-        toast("Заявка собрана — вставьте текст в чат бота");
+      }).catch(function (err) {
+        status.className = "form-status on warn";
+        status.innerHTML = "Не удалось отправить автоматически (" + esc(err.message || "сеть") + "). Напишите напрямую в <a href=\"https://t.me/" + TG + "\" target=\"_blank\" rel=\"noopener\">@" + TG + "</a> — ответ придёт так же быстро.";
+      }).then(function () {
+        btn.disabled = false;
+        btn.innerHTML = orig;
       });
     });
   }
@@ -657,9 +705,9 @@
       { id: "why", label: "Почему не называют" },
       { id: "method", label: "Методика" },
       { id: "case", label: "Пример" },
+      { id: "money", label: "Сколько это стоит" },
       { id: "fixes", label: "Что делать" },
       { id: "before-after", label: "До и после" },
-      { id: "alternatives", label: "Альтернативы" },
       { id: "contact", label: "Контакты" },
       { id: "faq", label: "Вопросы" }
     ].map(function (m) {
@@ -691,7 +739,11 @@
       marks.forEach(function (m, i) {
         var y = m.el.getBoundingClientRect().top + window.scrollY - 66;
         var p = Math.min(100, Math.max(0, (y / total) * 100));
-        btns[i].style.left = p + "%";
+        /* кнопка 22px: у самого края она вылезала за экран и добавляла
+           горизонтальную прокрутку. Крайние метки прижимаем к краю. */
+        if (p < 2) { btns[i].style.left = "0"; btns[i].style.right = "auto"; btns[i].style.transform = "translate(0,-50%)"; }
+        else if (p > 98) { btns[i].style.left = "auto"; btns[i].style.right = "0"; btns[i].style.transform = "translate(0,-50%)"; }
+        else { btns[i].style.left = p + "%"; btns[i].style.right = "auto"; btns[i].style.transform = "translate(-50%,-50%)"; }
         if (p < 5) btns[i].setAttribute("data-edge", "l");
         else if (p > 95) btns[i].setAttribute("data-edge", "r");
         else btns[i].removeAttribute("data-edge");
