@@ -182,6 +182,7 @@
       });
     });
     $("#answers").innerHTML = answers;
+    setAnswersOpen(false);
 
     suiteReport(data, st, pct);
     result.classList.add("on");
@@ -221,6 +222,19 @@
     }).join("");
     return out;
   }
+
+  function setAnswersOpen(open) {
+    var btn = $("#ansToggle"), body = $("#answersBody"), hint = $("#ansHint");
+    if (!btn || !body) return;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    body.hidden = !open;
+    if (hint) hint.textContent = open ? "скрыть ответы" : "показать ответы";
+  }
+
+  var ansToggle = $("#ansToggle");
+  if (ansToggle) ansToggle.addEventListener("click", function () {
+    setAnswersOpen(ansToggle.getAttribute("aria-expanded") !== "true");
+  });
 
   function formatDate(iso) {
     if (!iso) return "";
