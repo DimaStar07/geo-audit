@@ -201,8 +201,18 @@
         var data;
         try { data = JSON.parse(content); } catch (e) {
           var a = content.indexOf("{"), b = content.lastIndexOf("}");
-          if (a >= 0 && b > a) data = JSON.parse(content.slice(a, b + 1));
-          else throw new Error("Ответ модели не разобрался");
+          if (a >= 0 && b > a) {
+            try { data = JSON.parse(content.slice(a, b + 1)); } catch (e2) {
+              /* модель обрывает ответ — это повторяемая ошибка, а не фатальная */
+              var broken = new Error("Ответ модели обрезан на середине");
+              broken.status = 422;
+              throw broken;
+            }
+          } else {
+            var bad = new Error("Ответ модели не разобрался");
+            bad.status = 422;
+            throw bad;
+          }
         }
         /* Какую модель реально прислали — берём из ответа, а не пишем от себя. */
         if (data && typeof data === "object") data._engine = j.model || "";
@@ -240,7 +250,7 @@
       "   brief — одно короткое предложение.",
       "",
       "Формат ответа:",
-      '{"queries":[{"text":"запрос","intent":"выбор","answers":[{"mode":"list","text":"до 180 символов","mentioned":["Название заведения"]}]}]}',
+      '{"queries":[{"text":"запрос","intent":"выбор","answers":[{"mode":"list","text":"до 150 символов","mentioned":["Название заведения"]}]}]}',
       "",
       "Правила: ровно 5 queries, в каждом ровно 5 answers; mode по порядку list, criteria, skeptic, local, brief;",
       "mentioned — только конкретные названия заведений, которые реально есть в тексте;",
@@ -253,8 +263,10 @@
       temperature: 0.9,
       /* 1500 не хватало: модель начинала отвечать и обрывалась на середине JSON,
          из-за чего демо показывало вечную «Отправляю запрос в модель…».
-         3000 — с запасом на 5 запросов × 5 ответов. */
-      max_tokens: 3000,
+         3000 тоже мало: на 5 запросов × 5 ответов ответ обрывался на 4,5 КБ
+         и парсер падал с «Expected ',' or ']'».
+         4500 берём с запасом, тексты в промпте сокращены до 150 символов. */
+      max_tokens: 4500,
       response_format: { type: "json_object" },
       messages: [
         { role: "system", content: sys },
@@ -399,13 +411,15 @@
       return once().catch(function (err) {
         var isLimit = err.status === 402 || err.status === 429;
         var isServer = err.status >= 500;
+        /* 422 — модель обрезала JSON. Это лечится повтором: ответ генерируется заново. */
+        var isBroken = err.status === 422 || /обрез|неполн|не разобрал/i.test(err.message || "");
         /* Две попытки, а не три: посетитель демо не будет ждать полторы минуты.
            Пауза тоже ограничена — иначе суммарное ожидание уходит за минуту. */
-        if ((isLimit || isServer) && attempt < 2) {
-          var ms = isLimit ? Math.min(err.retryMs || 12000, 12000) : 3000;
-          var sec = Math.ceil(ms / 1000);
+        if ((isLimit || isServer || isBroken) && attempt < 2) {
+          var ms = isLimit ? Math.min(err.retryMs || 12000, 12000) : isBroken ? 1200 : 3000;
+          var sec = Math.max(1, Math.ceil(ms / 1000));
           if (opts.onRetry) opts.onRetry(sec, attempt);
-          status("Бесплатный API ограничивает частоту: ждём " + sec + " с и повторяю.");
+          status(isBroken ? "Модель оборвала ответ — спрашиваю ещё раз." : "Бесплатный API ограничивает частоту: ждём " + sec + " с и повторяю.");
           return new Promise(function (res) { setTimeout(res, ms); }).then(attemptLoop);
         }
         throw err;
