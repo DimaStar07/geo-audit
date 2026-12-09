@@ -651,6 +651,8 @@ footer{background:var(--navy-2);color:rgba(255,255,255,.6);padding:46px 0 34px;m
 @media(max-width:1150px){
   .nav{gap:0;font-size:12.5px}
   .nav a{padding:7px 8px}
+  /* в две колонки карта сжимается до 435 px и подписи становятся 6 px */
+  .case-grid{grid-template-columns:1fr}
 }
 @media(max-width:940px){
   .hero-grid{grid-template-columns:1fr;gap:34px}
@@ -708,6 +710,12 @@ footer{background:var(--navy-2);color:rgba(255,255,255,.6);padding:46px 0 34px;m
   .hdr-cta{padding:9px 13px;font-size:12px}
   .raw pre{font-size:11px}
   .rep-table{font-size:10.5px}
+  /* карта на телефоне: подписи при сжатии становятся 4 px.
+     даём минимальную ширину и горизонтальную прокрутку внутри рамки */
+  .case-grid>div{min-width:0}
+  .map-frame{overflow-x:auto;-webkit-overflow-scrolling:touch;width:100%;max-width:100%}
+  .map-frame img{width:640px;max-width:none;height:auto}
+  .map-frame svg{width:640px;max-width:none;height:auto}
 }
 
 @media(prefers-reduced-motion:reduce){
