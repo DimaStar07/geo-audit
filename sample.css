@@ -29,6 +29,11 @@
 /* карта */
 .map-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;margin:16px 0 8px}
 .map-box svg,.map-box img{display:block;width:100%;height:auto;border-radius:10px}
+@media(max-width:660px){
+  /* на телефоне подписи на карте мельче 5 px — даём прокрутку */
+  .map-box{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .map-box svg,.map-box img{width:640px;max-width:none}
+}
 .map-legend{display:flex;flex-wrap:wrap;gap:16px;font-size:11.5px;color:var(--muted);padding:8px 6px 4px}
 .map-legend span{display:inline-flex;align-items:center;gap:6px}
 .map-legend i{width:9px;height:9px;border-radius:50%;display:block}
