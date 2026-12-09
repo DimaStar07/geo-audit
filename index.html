@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://dimastar07.github.io/geo-audit/assets/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230B1D32'/%3E%3Cpath d='M14 44l12-20 9 12 13-22' fill='none' stroke='%23FF7A1A' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='48' cy='14' r='4.2' fill='%23FF7A1A'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="assets/icon.svg">
-<link rel="stylesheet" href="styles.css?v=20261208d">
+<link rel="stylesheet" href="styles.css?v=20261209b">
 <script>document.documentElement.className += " js";</script>
 <script type="application/ld+json">
 {
@@ -398,7 +398,7 @@
       <div class="case-grid">
         <div>
           <h3 style="font-size:18px;margin-bottom:8px">0 из 25 — и это не потому, что плохая выпечка</h3>
-          <p style="font-size:13.5px;color:var(--ink-2);line-height:1.65;margin-bottom:4px">Точка стоит в двух минутах от метро. В радиусе пешей доступности — четыре прямых конкурента. Модель называет три сети с карточками, отзывами и упоминаниями в городских подборках — и ни разу не называет саму булочную.</p>
+          <p style="font-size:13.5px;color:var(--ink-2);line-height:1.65;margin-bottom:4px">Точка стоит на Каменноостровском, в трёх минутах от метро. В радиусе 600 метров — четыре прямых конкурента. Модель называет три сети с карточками, отзывами и упоминаниями в городских подборках — и ни разу не называет саму булочную.</p>
           <div class="case-kpi">
             <div><b>0 / 25</b><span>ответов с упоминанием</span></div>
             <div><b>4</b><span>конкурента в радиусе</span></div>
@@ -411,36 +411,13 @@
         </div>
         <div>
           <div class="map-frame">
-            <svg viewBox="0 0 760 420" role="img" aria-label="Схема: булочная и конкуренты в радиусе пешей доступности на Петроградской стороне" style="display:block;width:100%;height:auto">
-              <rect width="760" height="420" fill="#F1EEE4"/>
-              <g stroke="#E1DACA" stroke-width="1">
-                <path d="M0 90h760M0 180h760M0 270h760M0 360h760"/>
-                <path d="M120 0v420M260 0v420M400 0v420M540 0v420M680 0v420"/>
-              </g>
-              <path d="M0 205C120 190 220 230 340 218S560 178 760 196" fill="none" stroke="#BFD3EA" stroke-width="26" opacity=".75"/>
-              <text x="16" y="196" fill="#8FA9C6" font-family="Manrope,sans-serif" font-size="10">Малая Невка</text>
-              <circle cx="380" cy="210" r="126" fill="#16304F" opacity=".06"/>
-              <circle cx="380" cy="210" r="126" fill="none" stroke="#16304F" stroke-width="1.2" stroke-dasharray="5 6" opacity=".45"/>
-              <text x="380" y="352" text-anchor="middle" fill="#5D7A63" font-family="Manrope,sans-serif" font-size="9.5">радиус 1,5 км</text>
-              <circle cx="380" cy="210" r="15" fill="#0B1D32"/>
-              <circle cx="380" cy="210" r="24" fill="none" stroke="#0B1D32" stroke-width="1.5" opacity=".35"/>
-              <text x="380" y="215" text-anchor="middle" fill="#FAFBFC" font-family="Manrope,sans-serif" font-size="10" font-weight="700">вы</text>
-              <g font-family="Manrope,sans-serif" font-size="9.5" fill="#6D6960">
-                <circle cx="300" cy="140" r="8" fill="#A84E36"/><text x="314" y="144">сеть «Буше»</text>
-                <circle cx="466" cy="152" r="8" fill="#A84E36"/><text x="480" y="156">«Север-Метрополь»</text>
-                <circle cx="292" cy="282" r="8" fill="#A84E36"/><text x="306" y="286">«Вольчека»</text>
-                <circle cx="470" cy="266" r="8" fill="#FF7A1A"/><text x="484" y="270">пекарня «Хлебник»</text>
-              </g>
-              <g font-family="Manrope,sans-serif" font-size="9" fill="#9A947F">
-                <text x="24" y="40">Каменноостровский пр.</text>
-                <text x="560" y="386">Петроградская сторона</text>
-              </g>
-            </svg>
+            <img src="assets/map-pud.svg?v=20261209b" width="800" height="560" alt="Карта Петроградской стороны: булочная на Каменноостровском проспекте, кружок радиуса 600 метров и четыре конкурента с расстояниями до них" loading="lazy" decoding="async">
           </div>
           <div class="map-legend">
-            <span><i style="background:#0B1D32"></i>ваша точка</span>
+            <span><i style="background:#0B1D32"></i>ваша точка — Каменноостровский пр.</span>
             <span><i style="background:#A84E36"></i>конкуренты, которых называют модели</span>
-            <span><i style="background:#FF7A1A"></i>конкурент без упоминаний в AI</span>
+            <span><i style="background:#FF7A1A"></i>конкурент с лучшими отзывами, но без упоминаний</span>
+            <span><i style="background:#3B6FA0"></i>метро Петроградская</span>
           </div>
         </div>
       </div>
@@ -669,8 +646,8 @@
 </footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="engine.js?v=20261208d"></script>
-<script src="analytics.js?v=20261208d"></script>
-<script src="app.js?v=20261208d"></script>
+<script src="engine.js?v=20261209b"></script>
+<script src="analytics.js?v=20261209b"></script>
+<script src="app.js?v=20261209b"></script>
 </body>
 </html>
