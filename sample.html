@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Пример GEO-аудита: булочная-кофейня на Петроградской — отчёт целиком</title>
-<meta name="description" content="Как выглядит платный GEO-аудит: карта конкурентов в радиусе 1,5 км, экономика локации, разбор отзывов и приоритеты. Пример отчёта на реальной точке.">
+<meta name="description" content="Как выглядит платный GEO-аудит: карта конкурентов в радиусе 600 метров, экономика локации, разбор отзывов и приоритеты. Пример отчёта на реальной точке.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://dimastar07.github.io/geo-audit/sample.html">
 <meta property="og:type" content="article">
@@ -19,8 +19,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://dimastar07.github.io/geo-audit/assets/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230B1D32'/%3E%3Cpath d='M14 44l12-20 9 12 13-22' fill='none' stroke='%23FF7A1A' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='48' cy='14' r='4.2' fill='%23FF7A1A'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=20261208d">
-<link rel="stylesheet" href="sample.css?v=20261208d">
+<link rel="stylesheet" href="styles.css?v=20261209b">
+<link rel="stylesheet" href="sample.css?v=20261209b">
 <script>document.documentElement.className += " js";</script>
 <script type="application/ld+json">
 {
@@ -80,7 +80,7 @@
     <div class="smp-kpi">
       <div><b class="bad">0 из 25</b><span>ответов, где модель назвала точку. Ни одного.</span></div>
       <div><b>11 из 25</b><span>ответов, где назвали конкурента вместо вас</span></div>
-      <div><b>1,5 км</b><span>радиус, в котором сосредоточены все названные конкуренты</span></div>
+      <div><b>600 м</b><span>радиус, в котором сосредоточены все названные конкуренты</span></div>
     </div>
     <p class="smp-p" style="margin-top:16px">Проблема не в качестве выпечки — модель её просто не видит. В ответах доминируют три сети, у которых есть карточки, отзывы и упоминания в подборках. Пока их данные сходятся в шести источниках, а ваши — нет, выбор модели предсказуем.</p>
   </section>
@@ -89,39 +89,13 @@
     <h2><span class="n">02</span>Карта: вы и конкуренты в радиусе</h2>
     <p class="smp-p">Точка стоит на Каменноостровском проспекте. В пешей доступности — четыре прямых конкурента. Это не «рынок Петербурга», а конкретное пятно, где человек выбирает между вами и ними.</p>
     <div class="map-box">
-      <svg viewBox="0 0 760 420" role="img" aria-label="Схема расположения булочной и конкурентов на Петроградской стороне">
-        <rect width="760" height="420" fill="#F1EEE4"/>
-        <g stroke="#E1DACA" stroke-width="1">
-          <path d="M0 90h760M0 180h760M0 270h760M0 360h760"/>
-          <path d="M120 0v420M260 0v420M400 0v420M540 0v420M680 0v420"/>
-        </g>
-        <path d="M0 205C120 190 220 230 340 218S560 178 760 196" fill="none" stroke="#BFD3EA" stroke-width="26" opacity=".75"/>
-        <text x="16" y="196" fill="#8FA9C6" font-family="Manrope,sans-serif" font-size="10">Малая Невка</text>
-        <!-- радиус -->
-        <circle cx="380" cy="210" r="126" fill="#16304F" opacity=".06"/>
-        <circle cx="380" cy="210" r="126" fill="none" stroke="#16304F" stroke-width="1.2" stroke-dasharray="5 6" opacity=".45"/>
-        <text x="380" y="352" text-anchor="middle" fill="#5D7A63" font-family="Manrope,sans-serif" font-size="9.5">радиус 1,5 км</text>
-        <!-- вы -->
-        <circle cx="380" cy="210" r="15" fill="#0B1D32"/>
-        <circle cx="380" cy="210" r="24" fill="none" stroke="#0B1D32" stroke-width="1.5" opacity=".35"/>
-        <text x="380" y="215" text-anchor="middle" fill="#FAFBFC" font-family="Manrope,sans-serif" font-size="10" font-weight="700">вы</text>
-        <!-- конкуренты -->
-        <g font-family="Manrope,sans-serif" font-size="9.5" fill="#6D6960">
-          <circle cx="300" cy="140" r="8" fill="#A84E36"/><text x="314" y="144">сеть «Буше»</text>
-          <circle cx="466" cy="152" r="8" fill="#A84E36"/><text x="480" y="156">«Север-Метрополь»</text>
-          <circle cx="292" cy="282" r="8" fill="#A84E36"/><text x="306" y="286">«Вольчека»</text>
-          <circle cx="470" cy="266" r="8" fill="#FF7A1A"/><text x="484" y="270">пекарня «Хлебник»</text>
-        </g>
-        <g font-family="Manrope,sans-serif" font-size="9" fill="#9A947F">
-          <text x="24" y="40">Каменноостровский пр.</text>
-          <text x="560" y="386">Петроградская сторона</text>
-        </g>
-      </svg>
+      <img src="assets/map-pud.svg?v=20261209b" width="800" height="560" alt="Карта Петроградской стороны: булочная на Каменноостровском проспекте, кружок радиуса 600 метров и четыре конкурента с расстояниями до них" loading="lazy" decoding="async">
     </div>
     <div class="map-legend">
-      <span><i style="background:#0B1D32"></i>ваша точка</span>
+      <span><i style="background:#0B1D32"></i>ваша точка — Каменноостровский пр.</span>
       <span><i style="background:#A84E36"></i>конкуренты, которых называют модели</span>
-      <span><i style="background:#FF7A1A"></i>конкурент без упоминаний в AI</span>
+      <span><i style="background:#FF7A1A"></i>конкурент с лучшими отзывами, но без упоминаний</span>
+      <span><i style="background:#3B6FA0"></i>метро Петроградская</span>
     </div>
   </section>
 
@@ -243,7 +217,7 @@
   if (hdr) window.addEventListener('scroll', function(){ hdr.classList.toggle('is-scrolled', window.scrollY > 8); }, {passive:true});
 })();
 </script>
-<script src="analytics.js?v=20261208d"></script>
-<script src="nav.js?v=20261208d"></script>
+<script src="analytics.js?v=20261209b"></script>
+<script src="nav.js?v=20261209b"></script>
 </body>
 </html>
