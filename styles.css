@@ -730,3 +730,11 @@ footer{background:var(--navy-2);color:rgba(255,255,255,.6);padding:46px 0 34px;m
   .hero{background:#fff;color:#000}
   .hero h1,.hero-lead{color:#000}
 }
+
+/* карточки статей на главной: подпись-ссылка должна читаться как ссылка */
+a.card .src{color:var(--accent-3);font-weight:700;font-size:12px;display:inline-flex;align-items:center;gap:5px;transition:gap .18s}
+a.card:hover .src{color:var(--accent-2);gap:9px}
+a.card .src::after{content:"→";font-size:13px;line-height:1;transition:transform .18s}
+a.card:hover .src::after{transform:translateX(2px)}
+a.card h3{color:var(--navy)}
+a.card:hover h3{color:var(--accent-3)}
