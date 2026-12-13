@@ -375,7 +375,7 @@
       host.innerHTML = DATA.faq.faq.map(function (item, i) {
         var a = esc(item.a)
           .replace(/(^|[.!?]\s+)(Нет|нет)(?=[\s.,!—])/g, '$1<span class="faq-no">$2</span>')
-          .replace(/\b(Да|да)\./g, '<span style="color:var(--ok);font-weight:600">$1.</span>');
+          .replace(/(^|[.!?\u2014]\s+)(Да|да)\.(?=\s)/g, '$1<span style="color:var(--ok);font-weight:600">$2.</span>');
         return '<details' + (i === 0 ? " open" : "") + '><summary>' + esc(item.q) + '</summary><div class="faq-a"><p>' + a + "</p></div></details>";
       }).join("");
     }
@@ -386,7 +386,7 @@
       p.dataset.painted = "1";
       p.innerHTML = p.innerHTML
         .replace(/(^|[.!?]\s+)(Нет|нет)(?=[\s.,!—])/g, '$1<span class="faq-no">$2</span>')
-        .replace(/\b(Да|да)\./g, '<span style="color:var(--ok);font-weight:600">$1.</span>');
+        .replace(/(^|[.!?\u2014]\s+)(Да|да)\.(?=\s)/g, '$1<span style="color:var(--ok);font-weight:600">$2.</span>');
     });
 
     /* разметка: если её нет, добавим */
