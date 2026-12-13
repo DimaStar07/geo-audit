@@ -363,30 +363,46 @@
   });
 
   /* ---------- FAQ ---------- */
+  /* Основной текст вопросов лежит прямо в HTML: его должны видеть поисковые
+     роботы и модели, которые не выполняют JS. Скрипт только дополняет его —
+     подсвечивает «Да.» / «Нет.» и подстраховывает разметку, если её нет. */
   function renderFaq() {
     var host = $("#faqList");
     if (!host || !DATA.faq) return;
-    host.innerHTML = DATA.faq.faq.map(function (item, i) {
-      var a = esc(item.a)
+
+    /* если статики нет (старый кэш) — отрисуем целиком */
+    if (!host.querySelector("details")) {
+      host.innerHTML = DATA.faq.faq.map(function (item, i) {
+        var a = esc(item.a)
+          .replace(/(^|[.!?]\s+)(Нет|нет)(?=[\s.,!—])/g, '$1<span class="faq-no">$2</span>')
+          .replace(/\b(Да|да)\./g, '<span style="color:var(--ok);font-weight:600">$1.</span>');
+        return '<details' + (i === 0 ? " open" : "") + '><summary>' + esc(item.q) + '</summary><div class="faq-a"><p>' + a + "</p></div></details>";
+      }).join("");
+    }
+
+    /* подсветка «Да.» / «Нет.» в готовом HTML — без перерисовки структуры */
+    Array.prototype.forEach.call(host.querySelectorAll(".faq-a p"), function (p) {
+      if (p.dataset.painted) return;
+      p.dataset.painted = "1";
+      p.innerHTML = p.innerHTML
         .replace(/(^|[.!?]\s+)(Нет|нет)(?=[\s.,!—])/g, '$1<span class="faq-no">$2</span>')
         .replace(/\b(Да|да)\./g, '<span style="color:var(--ok);font-weight:600">$1.</span>');
-      return '<details' + (i === 0 ? " open" : "") + '><summary>' + esc(item.q) + '</summary><div class="faq-a"><p>' + a + "</p></div></details>";
-    }).join("");
+    });
 
-    var ld = document.querySelector('script[data-faqld]');
-    if (!ld) {
-      ld = document.createElement("script");
+    /* разметка: если её нет, добавим */
+    if (!document.querySelector('script[data-faqld]') && !document.querySelector('head script[type="application/ld+json"]')) {
+      var ld = document.createElement("script");
       ld.type = "application/ld+json";
       ld.setAttribute("data-faqld", "1");
+      ld.textContent = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": DATA.faq.faq.map(function (x) {
+          return { "@type": "Question", "name": x.q, "acceptedAnswer": { "@type": "Answer", "text": x.a } };
+        })
+      });
       document.head.appendChild(ld);
     }
-    ld.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": DATA.faq.faq.map(function (x) {
-        return { "@type": "Question", "name": x.q, "acceptedAnswer": { "@type": "Answer", "text": x.a } };
-      })
-    });
   }
 
   /* ---------- Заявка ---------- */
