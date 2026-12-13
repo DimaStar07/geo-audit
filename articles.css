@@ -1,0 +1,53 @@
+/* ── СТАТЬИ (раздел /articles) ───────────────────────────────
+   Длинные тексты под реальные поисковые запросы.
+   Классы отдельные, чтобы не трогать вёрстку главной. */
+.art{max-width:44em}
+.art-head{padding:44px 0 6px;border-bottom:1px solid var(--line);margin-bottom:30px}
+.art-kicker{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mint-3);margin-bottom:12px;display:flex;align-items:center;gap:9px}
+.art-kicker::before{content:"";width:18px;height:1px;background:var(--mint-3);display:block}
+.art h1{font-size:clamp(28px,4.2vw,44px);font-weight:800;letter-spacing:-.045em;line-height:1.1;margin-bottom:16px}
+.art-lead{font-size:17px;line-height:1.62;color:var(--ink-2);margin-bottom:20px}
+.art-meta{display:flex;flex-wrap:wrap;gap:14px;font-size:11.5px;color:var(--muted);font-family:var(--mono);letter-spacing:.04em;padding-bottom:22px}
+.art-meta b{color:var(--ink-2);font-weight:600}
+.art-body{padding-bottom:20px}
+.art-body h2{font-size:clamp(21px,2.6vw,29px);letter-spacing:-.032em;margin:38px 0 14px;scroll-margin-top:80px}
+.art-body h3{font-size:17px;letter-spacing:-.02em;margin:26px 0 10px}
+.art-body p{margin:0 0 15px;font-size:15.5px;line-height:1.72;color:var(--ink-2);max-width:none}
+.art-body p b,.art-body li b{color:var(--ink);font-weight:700}
+.art-body ul,.art-body ol{margin:0 0 18px;padding-left:22px}
+.art-body li{font-size:15.5px;line-height:1.7;color:var(--ink-2);margin-bottom:8px}
+.art-body a{color:var(--accent-3);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
+.art-body a:hover{color:var(--accent-2)}
+.art-body blockquote{margin:0 0 18px;padding:14px 18px;border-left:3px solid var(--accent-line);background:var(--alt);border-radius:0 10px 10px 0;font-size:15px;color:var(--ink-2)}
+.art-body blockquote p:last-child{margin-bottom:0}
+.art-toc{border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:0 0 30px;background:var(--card)}
+.art-toc-t{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.art-toc ol{margin:0;padding-left:20px}
+.art-toc li{font-size:14px;margin-bottom:5px;line-height:1.5}
+.art-toc a{color:var(--ink-2);text-decoration:none}
+.art-toc a:hover{color:var(--accent-3);text-decoration:underline}
+.art-cta{background:var(--navy);color:#fff;border-radius:16px;padding:24px 26px;margin:36px 0 10px}
+.art-cta h3{color:#fff;font-size:19px;margin:0 0 8px;letter-spacing:-.02em}
+.art-cta p{color:rgba(255,255,255,.72);font-size:14px;line-height:1.6;margin:0 0 16px;max-width:38em}
+.art-cta .btn{margin-right:8px}
+.art-rel{border-top:1px solid var(--line);padding:26px 0 10px;margin-top:30px}
+.art-rel-t{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.art-rel-list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.art-rel-list a{display:block;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--card);transition:border-color .18s,box-shadow .18s}
+.art-rel-list a:hover{border-color:var(--accent-line);box-shadow:var(--sh-sm)}
+.art-rel-list b{display:block;font-size:14px;color:var(--navy);line-height:1.35;margin-bottom:4px}
+.art-rel-list span{font-size:11.5px;color:var(--muted);line-height:1.45}
+/* список статей на /articles */
+.art-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:8px 0 0}
+.art-card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;background:var(--card);transition:border-color .18s,box-shadow .18s,transform .18s}
+.art-card:hover{border-color:var(--accent-line);box-shadow:var(--sh-md);transform:translateY(-2px)}
+.art-card .ac-k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-3);margin-bottom:10px}
+.art-card h2{font-size:19px;letter-spacing:-.025em;line-height:1.28;margin:0 0 9px;color:var(--navy)}
+.art-card p{font-size:13.5px;line-height:1.6;color:var(--ink-2);margin:0 0 14px}
+.art-card .ac-go{margin-top:auto;font-size:12.5px;font-weight:700;color:var(--accent-3);display:inline-flex;align-items:center;gap:6px}
+.art-card .ac-go svg{width:13px;height:13px}
+@media(max-width:760px){
+  .art-grid{grid-template-columns:1fr}
+  .art-rel-list{grid-template-columns:1fr}
+  .art-head{padding:30px 0 4px}
+}
