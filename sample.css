@@ -57,7 +57,7 @@
 .season{background:var(--forest-deep);border-radius:18px;padding:20px 18px 14px;margin:18px 0 6px;box-shadow:var(--shadow-lg)}
 .season svg{display:block;width:100%;height:auto}
 .season-note{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:#93A994;margin-top:8px}
-.season h4{color:#EAF0E4;font-size:13px;margin:0 0 4px}
+.season h3{color:#EAF0E4;font-size:13px;margin:0 0 4px;letter-spacing:0;font-weight:700}
 
 /* приоритеты */
 .prio{display:grid;gap:10px;margin:14px 0 6px}
