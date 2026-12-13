@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>GEO-аудит — статьи о видимости в нейросетях</title>
+  <link>https://dimastar07.github.io/geo-audit/articles.html</link>
+  <description>Как нейросети решают, кого называть: причины, проверка своими руками, отличие от SEO, что не работает.</description>
+  <language>ru</language>
+  <lastBuildDate>Sun, 13 Dec 2026 09:00:00 +0300</lastBuildDate>
+  <atom:link href="https://dimastar07.github.io/geo-audit/feed.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>Почему ChatGPT не рекомендует вашу компанию: 5 причин и как проверить</title>
+    <link>https://dimastar07.github.io/geo-audit/pochemu-chatgpt-ne-rekomenduet.html</link>
+    <guid isPermaLink="true">https://dimastar07.github.io/geo-audit/pochemu-chatgpt-ne-rekomenduet.html</guid>
+    <description>Разбираем реальные причины, по которым нейросеть называет конкурентов, а не вас: чего не хватает в данных, как это проверить своими руками и что исправить первым делом.</description>
+    <pubDate>Sun, 13 Dec 2026 09:00:00 +0300</pubDate>
+  </item>
+  <item>
+    <title>Как проверить видимость компании в нейросетях своими руками: инструкция</title>
+    <link>https://dimastar07.github.io/geo-audit/kak-proverit-vidimost-v-nejrosetyah.html</link>
+    <guid isPermaLink="true">https://dimastar07.github.io/geo-audit/kak-proverit-vidimost-v-nejrosetyah.html</guid>
+    <description>Пошаговая проверка без платных сервисов: какие вопросы задать, в каких системах, сколько раз и как размечать ответы.</description>
+    <pubDate>Sun, 13 Dec 2026 09:00:00 +0300</pubDate>
+  </item>
+  <item>
+    <title>GEO-аудит или SEO: в чём разница и что нужно вашему бизнесу</title>
+    <link>https://dimastar07.github.io/geo-audit/geo-audit-ili-seo.html</link>
+    <guid isPermaLink="true">https://dimastar07.github.io/geo-audit/geo-audit-ili-seo.html</guid>
+    <description>SEO приводит человека на сайт, GEO — в ответ нейросети. Где каналы пересекаются, а где нет.</description>
+    <pubDate>Sun, 13 Dec 2026 09:00:00 +0300</pubDate>
+  </item>
+  <item>
+    <title>Как попасть в ответы Алисы с Нейро и GigaChat</title>
+    <link>https://dimastar07.github.io/geo-audit/alisa-i-gigachat.html</link>
+    <guid isPermaLink="true">https://dimastar07.github.io/geo-audit/alisa-i-gigachat.html</guid>
+    <description>Российские нейросети сильнее опираются на карты и поиск. Что это значит для локального бизнеса.</description>
+    <pubDate>Sun, 13 Dec 2026 09:00:00 +0300</pubDate>
+  </item>
+  <item>
+    <title>Что не работает в продвижении в нейросетях и как не купить воздух</title>
+    <link>https://dimastar07.github.io/geo-audit/chto-ne-rabotaet-v-geo.html</link>
+    <guid isPermaLink="true">https://dimastar07.github.io/geo-audit/chto-ne-rabotaet-v-geo.html</guid>
+    <description>Разбор схем, которые продают под видом GEO: накрутка отзывов, скрытый текст, «обучение нейросети».</description>
+    <pubDate>Sun, 13 Dec 2026 09:00:00 +0300</pubDate>
+  </item>
+</channel>
+</rss>
