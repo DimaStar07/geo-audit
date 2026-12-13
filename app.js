@@ -726,6 +726,7 @@
       { id: "money", label: "Сколько это стоит" },
       { id: "fixes", label: "Что делать" },
       { id: "before-after", label: "До и после" },
+      { id: "articles", label: "Статьи" },
       { id: "contact", label: "Контакты" },
       { id: "faq", label: "Вопросы" }
     ].map(function (m) {
